@@ -1,0 +1,389 @@
+/* Stronger atmosphere and readable combat feedback. No game logic here. */
+
+/* ---------- Menu: slow fog, drifting embers, a little depth ---------- */
+.menu__veil {
+  overflow: hidden;
+}
+.menu__veil::before {
+  content: "";
+  position: absolute;
+  inset: -18%;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 22% 30%, rgba(130, 178, 149, .17), transparent 48%),
+    radial-gradient(ellipse at 76% 70%, rgba(96, 147, 119, .14), transparent 52%),
+    radial-gradient(ellipse at 50% 88%, rgba(204, 156, 84, .08), transparent 42%);
+  filter: blur(18px);
+  animation: wow-fog 24s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.menu__veil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 11% 70%, rgba(232, 214, 153, .8), transparent 60%),
+    radial-gradient(1px 1px at 25% 82%, rgba(232, 214, 153, .65), transparent 60%),
+    radial-gradient(2px 2px at 43% 76%, rgba(219, 190, 118, .6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 62% 86%, rgba(232, 214, 153, .75), transparent 60%),
+    radial-gradient(1px 1px at 78% 74%, rgba(219, 190, 118, .55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90% 88%, rgba(232, 214, 153, .6), transparent 60%);
+  background-repeat: no-repeat;
+  opacity: .55;
+  animation: wow-embers 15s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+.menu__frame {
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .7), 0 0 70px rgba(88, 135, 102, .07);
+}
+
+/* ---------- Battle: heavier fog and a living table ---------- */
+.table {
+  box-shadow: inset 0 0 90px rgba(2, 8, 4, .28), inset 0 0 220px rgba(26, 58, 39, .13);
+}
+.table__mist {
+  opacity: .82 !important;
+  filter: blur(11px);
+  animation-duration: 17s !important;
+}
+.table__motes {
+  opacity: .75 !important;
+  animation-duration: 13s !important;
+}
+.app.is-shaking .table {
+  filter: brightness(1.05) saturate(1.1);
+}
+.minion.is-attacking::after {
+  content: "";
+  position: absolute;
+  inset: -28%;
+  z-index: 7;
+  background: linear-gradient(118deg, transparent 42%, rgba(255, 226, 167, .9) 49%, transparent 56%);
+  mix-blend-mode: screen;
+  animation: wow-slash .34s ease-out both;
+  pointer-events: none;
+}
+
+/* Ready cards and the final golden button breathe. */
+.card.is-playable {
+  box-shadow: 0 0 0 2px rgba(239, 211, 143, .7), 0 0 16px 5px rgba(217, 187, 125, .3), 0 0 38px 10px rgba(198, 155, 75, .2), 0 calc(var(--cw) * .05) calc(var(--cw) * .14) rgba(0, 0, 0, .65);
+}
+.card.is-playable .card__art::before {
+  opacity: .82;
+  animation-duration: 3.2s;
+}
+.card--legend {
+  box-shadow: 0 0 0 1px rgba(255, 223, 150, .62), 0 0 28px rgba(217, 183, 125, .2), 0 calc(var(--cw) * .05) calc(var(--cw) * .16) rgba(0, 0, 0, .72);
+}
+.end-turn {
+  box-shadow: 0 0 18px rgba(217, 187, 125, .12);
+  animation: wow-cta 3.2s ease-in-out infinite;
+}
+.end-turn:hover,
+.end-turn:focus-visible {
+  animation: none;
+}
+
+/* ---------- Power, hit and result bursts ---------- */
+.wow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  pointer-events: none;
+}
+.wow-impact {
+  position: fixed;
+  width: 0;
+  height: 0;
+  z-index: 1;
+  color: #ffd792;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.wow-impact::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--wow-size, 104px);
+  height: var(--wow-size, 104px);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(.3);
+  opacity: .9;
+  animation: wow-ring .62s cubic-bezier(.16, .8, .32, 1) both;
+}
+.wow-impact::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--wow-size, 104px) * .58);
+  height: calc(var(--wow-size, 104px) * .58);
+  border-radius: 50%;
+  background: radial-gradient(circle, currentColor, transparent 68%);
+  transform: translate(-50%, -50%);
+  opacity: .5;
+  filter: blur(8px);
+  animation: wow-glow .52s ease-out both;
+}
+.wow-impact i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: var(--wow-ray, 24px);
+  border-radius: 2px;
+  background: linear-gradient(currentColor, transparent);
+  transform-origin: 50% 0;
+  transform: rotate(var(--a)) translateY(-8px);
+  animation: wow-ray .48s ease-out both;
+}
+.wow-impact--damage { color: #ff8756; }
+.wow-impact--heal { color: #a3ffba; --wow-size: 82px; --wow-ray: 16px; }
+.wow-impact--power { color: #ffe3a0; --wow-size: 154px; --wow-ray: 30px; }
+.wow-impact--card { color: #e8cc8d; --wow-size: 74px; --wow-ray: 14px; }
+.wow-impact.is-heavy { --wow-size: 184px; --wow-ray: 38px; }
+.wow-impact.is-heavy i { width: 3px; }
+.wow-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  animation: wow-flash .34s ease-out both;
+}
+.wow-flash--damage {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 112, 62, .19), transparent 66%);
+}
+.wow-flash--damage.is-heavy {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 91, 45, .28), transparent 70%);
+}
+.wow-flash--power {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 218, 135, .12), transparent 62%);
+}
+
+.wow-flash--turn {
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 226, 159, .13), transparent),
+    radial-gradient(circle at 50% 50%, rgba(255, 226, 159, .1), transparent 64%);
+}
+.table.wow-turn-sweep {
+  animation: wow-table-turn 850ms ease-out both;
+}
+
+/* ---------- Result: a slow halo behind the final panel ---------- */
+.result__panel {
+  position: relative;
+  isolation: isolate;
+}
+.result__panel::before {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  z-index: -1;
+  background: conic-gradient(from 0deg, transparent, rgba(217, 187, 125, .2), transparent 24%, rgba(217, 187, 125, .08), transparent 52%, rgba(217, 187, 125, .18), transparent 76%);
+  opacity: .55;
+  animation: wow-result 22s linear infinite;
+  pointer-events: none;
+}
+.result--enemy .result__panel::before {
+  background: conic-gradient(from 0deg, transparent, rgba(134, 190, 151, .2), transparent 24%, rgba(134, 190, 151, .07), transparent 52%, rgba(134, 190, 151, .17), transparent 76%);
+}
+.result__title {
+  text-shadow: 0 0 28px rgba(255, 226, 158, .25), 0 4px 12px rgba(0, 0, 0, .8);
+}
+
+@keyframes wow-fog {
+  from { transform: translate(-2%, 1%) scale(1.02); opacity: .72; }
+  to { transform: translate(2%, -2%) scale(1.1); opacity: .95; }
+}
+@keyframes wow-embers {
+  0% { transform: translateY(8px); opacity: .35; }
+  100% { transform: translateY(-14px); opacity: .7; }
+}
+@keyframes wow-slash {
+  0% { opacity: 0; transform: translateX(-20%); }
+  28% { opacity: .9; }
+  100% { opacity: 0; transform: translateX(18%); }
+}
+@keyframes wow-cta {
+  0%, 100% { box-shadow: 0 0 14px rgba(217, 187, 125, .08); }
+  50% { box-shadow: 0 0 24px rgba(217, 187, 125, .24); }
+}
+@keyframes wow-ring {
+  0% { transform: translate(-50%, -50%) scale(.28); opacity: .9; }
+  100% { transform: translate(-50%, -50%) scale(1.06); opacity: 0; }
+}
+@keyframes wow-glow {
+  0% { transform: translate(-50%, -50%) scale(.5); opacity: .65; }
+  100% { transform: translate(-50%, -50%) scale(1.35); opacity: 0; }
+}
+@keyframes wow-ray {
+  0% { opacity: .9; transform: rotate(var(--a)) translateY(-8px) scaleY(.3); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--wow-ray, 24px) * -1.7)) scaleY(1); }
+}
+@keyframes wow-flash {
+  0% { opacity: .85; }
+  100% { opacity: 0; }
+}
+  18%, 66% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.03); filter: blur(2px); }
+}
+@keyframes wow-result {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes wow-table-turn {
+  0% { filter: brightness(1); }
+  22% { filter: brightness(1.12) saturate(1.06); }
+  100% { filter: brightness(1); }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .menu__veil::before { filter: blur(12px); }
+  .wow-impact.is-heavy { --wow-size: 142px; --wow-ray: 28px; }
+  .wow-flash--damage.is-heavy { background: radial-gradient(circle at 50% 50%, rgba(255, 91, 45, .19), transparent 70%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__veil::before,
+  .menu__veil::after,
+  .table__mist,
+  .table__motes,
+  .minion.is-attacking::after,
+  .end-turn,
+  .result__panel::before {
+    animation: none !important;
+  }
+  .wow-impact,
+  .wow-flash {
+    display: none !important;
+  }
+  .table.wow-turn-sweep { animation: none !important; }
+}
+
+
+/* Codex: remove combat flash without changing combat timing or logic. */
+.flash,
+.wow-flash,
+.sx-flash {
+  display: none !important;
+}
+
+/* Turn changes and damage must not brighten the whole table. */
+.app.is-shaking .table {
+  filter: none !important;
+}
+.table.wow-turn-sweep {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* Newly dealt cards still move into the hand, but never fade or blink. */
+.card {
+  animation-name: shushmor-card-entry-no-fade !important;
+}
+@keyframes shushmor-card-entry-no-fade {
+  from { opacity: 1; transform: translateY(16px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Keep attack and hit movement while removing brightness flashes. */
+.minion.is-attacking {
+  animation-name: shushmor-strike-no-flash !important;
+  filter: none !important;
+}
+@keyframes shushmor-strike-no-flash {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  34% { transform: translate(var(--strike-x, 0px), var(--strike-y, -18px)) scale(1.08); }
+  66% { transform: translate(var(--strike-x, 0px), var(--strike-y, -18px)) scale(1.08); }
+}
+.minion.is-attacking::after {
+  display: none !important;
+}
+.hero__orb.is-hit,
+.minion.is-hit {
+  animation-name: shushmor-hit-no-flash !important;
+  filter: none !important;
+}
+@keyframes shushmor-hit-no-flash {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-5px, 2px) scale(.98); }
+  42% { transform: translate(5px, -2px) scale(1.03); }
+  64% { transform: translate(-3px, 1px) scale(.99); }
+}
+.hero__orb.is-hit::after,
+.minion.is-hit::after {
+  display: none !important;
+}
+
+ 
+/* Keep the battlefield composited continuously during combat. */
+.table {
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+.app.is-shaking .table,
+.table.is-impact,
+.table.wow-turn-sweep {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  filter: none !important;
+}
+
+/* Hero and boss powers: larger touch target, with an availability glow. */
+.hero__power { width: 85px !important; height: 85px !important; flex: 0 0 85px; border-width: 3px; border-radius: 50% !important; z-index: 5; isolation: isolate; }
+.hero__power-icon { inset: 3px; border-radius: 50%; z-index: 1; box-shadow: inset 0 0 20px rgba(0,0,0,.65), inset 0 0 0 2px rgba(255,234,190,.18); }
+.hero__power:after { top: -6px; right: -6px; bottom: -6px; left: -6px; border-width: 2px; }
+.hero__power-cost { width: 24px; height: 24px; right: -4px; bottom: -4px; border-width: 2px; font-size: 13px; z-index: 2; }
+.hero--player .hero__power.is-available:not(:disabled) { border-color: #ffe3a0 !important; box-shadow: 0 0 0 3px rgba(245,207,115,.4), 0 0 15px 6px rgba(255,218,122,.62), inset 0 0 14px rgba(255,232,174,.28) !important; }
+.hero--player .hero__power.is-available:not(:disabled)::before { content: ""; position: absolute; inset: -10px; z-index: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(255,220,130,.5) 18%, rgba(245,190,84,.2) 53%, transparent 76%); filter: blur(5px); opacity: .48; animation: shushmor-power-halo 1.5s ease-in-out infinite alternate; }
+.hero--player .hero__power.is-available:not(:disabled)::after { border-radius: 50%; border-color: rgba(255,226,155,.75); }
+@keyframes shushmor-power-halo { from { opacity: .32; transform: scale(.93); } to { opacity: .86; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .hero--player .hero__power.is-available:not(:disabled)::before { animation: none; } }
+
+/* Keep the circular hero power usable on narrow VK Mini App screens. */
+@media (max-width: 420px) {
+  .hero-row--player .hero {
+    flex: 0 0 145px;
+    min-width: 145px;
+  }
+  .hero-row--player .mana {
+    flex: 0 0 30px;
+    min-width: 30px;
+    margin-left: 0;
+  }
+  .hero-row--player .mana__pips,
+  .hero-row--player .mana__slash,
+  .hero-row--player .end-turn__label {
+    display: none;
+  }
+  .hero-row--player .end-turn {
+    flex: 0 0 42px;
+    width: 42px;
+    justify-content: center;
+    padding: 6px;
+  }
+}
+
+/* Turn banner on desktop: the words sit at the felt centre, with volumetric ember smoke. */
+@media (min-width: 761px) {
+  .turn-smoke-layer {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 1;
+    transition: opacity .26s ease-out;
+  }
+  .turn-smoke-layer canvas { display: block; }
+  .banner.turn-banner--ember {
+    color: #ffedcd;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .95), 0 0 12px rgba(255, 150, 64, .34);
+  }
+}

@@ -1,0 +1,223 @@
+/* Raster ornaments: hunter and boss portrait rings, forged button edges. */
+
+:root {
+  --frame-hunter: url("./art/ui/frame-hunter.webp");
+  --frame-boss: url("./art/ui/frame-boss.webp");
+  --button-iron: url("./art/ui/button-frame-iron.webp");
+  --button-gold: url("./art/ui/button-frame-gold.webp");
+  --button-ring-iron: url("./art/ui/button-ring-iron.webp");
+  --button-ring-gold: url("./art/ui/button-ring-gold.webp");
+  --menu-avatar: 76px;
+}
+
+/* ---------- Menu duel portraits ---------- */
+.duel__hero {
+  position: relative;
+}
+.duel__hero img {
+  width: var(--menu-avatar) !important;
+  height: var(--menu-avatar) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 50% !important;
+}
+.duel__hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: var(--menu-avatar);
+  height: var(--menu-avatar);
+  transform: translateX(-50%);
+  background: var(--frame-hunter) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 9px rgba(0, 0, 0, .55));
+  pointer-events: none;
+}
+.duel__hero--foe::after {
+  background-image: var(--frame-boss);
+}
+
+/* ---------- Battle hero orbs ---------- */
+.hero__orb {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, .52) !important;
+}
+.hero__orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--frame-hunter) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, .6));
+  pointer-events: none;
+}
+.hero--enemy .hero__orb::after {
+  background-image: var(--frame-boss);
+}
+.hero__orb.is-active {
+  box-shadow: 0 0 0 1px rgba(217, 187, 125, .65), 0 0 20px rgba(217, 187, 125, .28), 0 5px 12px rgba(0, 0, 0, .55) !important;
+}
+.hero__orb.is-active::after {
+  filter: brightness(1.1) drop-shadow(0 0 7px rgba(217, 187, 125, .5));
+}
+
+/* ---------- Boss tree nodes ---------- */
+.bt-avatar {
+  border-color: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.bt-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--frame-boss) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, .62));
+  pointer-events: none;
+}
+.bt-node:hover .bt-avatar::after,
+.bt-node:focus-visible .bt-avatar::after,
+.bt-node.is-selected .bt-avatar::after {
+  filter: brightness(1.12) drop-shadow(0 0 7px rgba(217, 187, 125, .48));
+}
+.bt-node.is-complete .bt-avatar::after {
+  filter: brightness(1.06) drop-shadow(0 0 6px rgba(111, 203, 141, .45));
+}
+
+/* ---------- Dialogue and result portraits ---------- */
+.sd-avatar-wrap {
+  position: relative;
+  float: left;
+  width: 78px;
+  height: 78px;
+  margin: 0 16px 8px 0;
+  flex: none;
+}
+.sd-avatar-wrap .sd-avatar {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+.sd-avatar-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--frame-boss) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .62));
+  pointer-events: none;
+}
+
+.result__portrait {
+  position: relative;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 50%;
+  box-shadow: none !important;
+}
+.result__portrait img {
+  border-radius: 50%;
+}
+.result__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--frame-boss) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 5px 9px rgba(0, 0, 0, .6));
+  pointer-events: none;
+}
+.result--player .result__portrait::after {
+  background-image: var(--frame-hunter);
+}
+
+/* ---------- Forged rectangular buttons ---------- */
+.btn,
+.icon-btn,
+.end-turn,
+.sd-btn {
+  border-color: transparent !important;
+  border-image-source: var(--button-iron) !important;
+  border-image-slice: 20 !important;
+  border-image-width: 9px !important;
+  border-image-outset: 2px !important;
+  border-image-repeat: stretch !important;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .62);
+  transition: filter .15s, background-color .15s, border-color .15s;
+}
+.icon-btn {
+  border-image-width: 7px !important;
+}
+.btn--primary,
+.end-turn,
+.sd-btn--primary {
+  border-image-source: var(--button-gold) !important;
+  text-shadow: 0 1px 0 rgba(255, 245, 220, .3);
+}
+.btn:hover,
+.icon-btn:hover,
+.end-turn:hover,
+.sd-btn:hover {
+  filter: brightness(1.07);
+}
+.btn:active,
+.icon-btn:active,
+.end-turn:active,
+.sd-btn:active {
+  filter: brightness(.94);
+}
+
+/* Round close buttons use a matching raster ring, not a square plate. */
+.sheet__close,
+.bt-close,
+.lb-close {
+  border-color: transparent !important;
+  border-radius: 50% !important;
+  background: var(--button-ring-iron) center / 100% 100% no-repeat !important;
+  box-shadow: none !important;
+  text-shadow: 0 1px 2px #000;
+}
+.sheet__close:hover,
+.sheet__close:focus-visible,
+.bt-close:hover,
+.bt-close:focus-visible,
+.lb-close:hover,
+.lb-close:focus-visible {
+  filter: brightness(1.18);
+}
+
+/* The hero power is a round token; keep its art visible inside a forged ring. */
+.hero__power {
+  border-color: transparent !important;
+  background-image: var(--button-ring-gold), radial-gradient(circle at 40% 30%, #3a2f1a, #120f09 72%) !important;
+  background-position: center, center !important;
+  background-size: 100% 100%, auto !important;
+  background-repeat: no-repeat !important;
+}
+.hero__power::after {
+  display: none !important;
+}
+.hero__power:hover,
+.hero__power:focus-visible {
+  filter: brightness(1.1);
+}
+
+@media (max-width: 760px) {
+  :root { --menu-avatar: 66px; }
+  .sd-avatar-wrap {
+    width: 58px;
+    height: 58px;
+    margin-right: 12px;
+  }
+}
+
+@media (max-height: 720px) and (min-width: 761px) {
+  :root { --menu-avatar: 62px; }
+}

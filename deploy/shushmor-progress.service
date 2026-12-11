@@ -1,0 +1,22 @@
+[Unit]
+Description=Shushmor boss progress API
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/shushmor-progress
+Environment=SHUSHMOR_PROGRESS_DB=/var/lib/shushmor/progress.sqlite3
+Environment=SHUSHMOR_PROGRESS_PORT=8787
+ExecStart=/usr/bin/python3 /opt/shushmor-progress/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/shushmor
+
+[Install]
+WantedBy=multi-user.target

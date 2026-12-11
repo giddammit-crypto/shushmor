@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Шушмор: Змеиное сердце — карточная битва</title>
+<meta name="description" content="Шушмор: Змеиное сердце — карточная битва по повести Олега Амброзиева. Пять боссов, 95 карт, режим «Хтонь». Играйте во ВКонтакте.">
+<meta name="theme-color" content="#070a08">
+<meta property="og:title" content="Шушмор: Змеиное сердце">
+<meta property="og:description" content="Пять боссов, 95 карт и болото, которое помнит имена. Карточная битва во ВКонтакте.">
+<meta property="og:image" content="art/ui/shushmor-eerie-swamp-background.webp">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preload" as="image" href="art/ui/shushmor-eerie-swamp-background.webp">
+<link rel="preload" as="image" href="art/heroes/kikimora.webp?v=2">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Monomakh.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=26">
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<header class="hdr" id="top">
+  <div class="hdr__in">
+    <a class="brand" href="#top" aria-label="Шушмор, к началу страницы">
+      <img class="brand__mark" src="art/ui/menu-sigil.webp" alt="" width="46" height="46" decoding="async">
+      <span class="brand__text">Шушмор<b>Змеиное сердце</b></span>
+    </a>
+    <nav class="hdr__nav" id="nav" aria-label="Разделы">
+      <a href="#bosses">Боссы</a>
+      <a href="#cards">Карты</a>
+      <a href="#how">Как играть</a>
+      <a href="#atmo">Сцены</a>
+    </nav>
+    <a class="btn btn--gold hdr__cta" href="https://vk.ru/app54952268" target="_blank" rel="noopener">Играть во ВКонтакте</a>
+    <button class="hdr__burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="hero" aria-label="Шушмор: Змеиное сердце — болото и Кикимора">
+  <div class="hero__media">
+    <div class="hero__scene" id="heroScene" aria-hidden="true"></div>
+    <div class="hero__veil" aria-hidden="true"></div>
+  </div>
+  <canvas class="hero__fog" id="heroFog" aria-hidden="true"></canvas>
+  <div class="hero__mist" aria-hidden="true"></div>
+
+  <div class="hero__figure" id="heroFigure">
+    <img class="hero__char is-on" id="heroChar" src="art/heroes/kikimora.webp?v=2" alt="Кикимора, хранительница топи" width="768" height="1024" fetchpriority="high">
+  </div>
+
+  <div class="hero__content">
+    <p class="eyebrow">Карточная битва по повести Олега Амброзиева</p>
+    <h1 class="hero__title">Шушмор<small>Змеиное сердце</small></h1>
+    <p class="hero__lead">Пять боссов, 95 карт и болото, которое помнит имена. Соберите колоду, пройдите пять кругов и откройте «Хтонь» — второй круг Шушмора.</p>
+    <div class="hero__actions">
+      <a class="btn btn--gold btn--lg" href="https://vk.ru/app54952268" target="_blank" rel="noopener">
+        <span>Играть во ВКонтакте</span>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M13 5h6v2h-3l2.4 3.2A7 7 0 1 1 13 5.1V5zm0 4a4 4 0 1 0 3.9 5h-2.2a2 2 0 1 1 0-2H16A4 4 0 0 0 13 9z"/></svg>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="#bosses">Смотреть боссов</a>
+    </div>
+    <p class="hero__quote" id="heroQuote">«Не зови огонь. В топи он тонет.»</p>
+  </div>
+</section>
+
+<section class="about" aria-label="Коротко об игре">
+  <div class="sec-bg sec-bg--about" aria-hidden="true"></div>
+  <div class="wrap about__grid">
+    <article class="fact reveal">
+      <span class="fact__num">5</span>
+      <h3>боссов</h3>
+      <p>От Кикиморы до УРа. У каждого свой закон боя и своя колода.</p>
+    </article>
+    <article class="fact reveal" style="--d:.08s">
+      <span class="fact__num">95</span>
+      <h3>карт</h3>
+      <p>Слуги и заклинания, редкие и легендарные. Колода — ровно 30 карт.</p>
+    </article>
+    <article class="fact reveal" style="--d:.16s">
+      <span class="fact__num">2</span>
+      <h3>круга</h3>
+      <p>Пройдите пять боёв и откройте «Хтонь» — тот же путь, но злее.</p>
+    </article>
+  </div>
+</section>
+
+<section class="bosses" id="bosses">
+  <div class="sec-bg sec-bg--bosses" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Кто ждёт в топи</p>
+      <h2 class="sec-title">Пять боссов</h2>
+      <p class="sec-lead">Каждый круг — новый закон боя. Прочитайте правило до того, как сядете за стол.</p>
+    </header>
+
+    <div class="boss" data-boss="0">
+      <div class="boss__tabs" id="bossTabs" role="tablist" aria-label="Боссы"></div>
+      <div class="boss__stage reveal" id="bossStage">
+        <div class="boss__art">
+          <figure class="boss__card">
+            <div class="boss__window" id="bossWindow">
+              <img class="boss__char is-on" id="bossChar" src="art/heroes/kikimora.webp" alt="Кикимора" width="900" height="900" loading="lazy">
+            </div>
+            <img class="boss__frame-art" src="art/ui/window-frame-swamp.webp" alt="" aria-hidden="true" loading="lazy">
+            <figcaption class="boss__plate">
+              <b id="bossPlateName">Кикимора</b>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="boss__info">
+          <p class="boss__place" id="bossPlace">Тина у порога</p>
+          <h3 class="boss__name" id="bossName">Кикимора</h3>
+          <p class="boss__desc" id="bossDesc"></p>
+          <div class="boss__rule">
+            <span class="boss__rule-label">Правило боя</span>
+            <p id="bossRule"></p>
+          </div>
+          <div class="boss__deck"><span>Колода</span><b id="bossDeck"></b></div>
+          <p class="boss__sig-label">Сигнатурные карты</p>
+          <div class="boss__cards" id="bossCards" aria-label="Сигнатурные карты"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cards" id="cards">
+  <div class="sec-bg sec-bg--cards" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Колода</p>
+      <h2 class="sec-title">Карты Шушмора</h2>
+      <p class="sec-lead">95 карт: слуги, заклинания и редкие дары. Нажмите на карту, чтобы рассмотреть её.</p>
+    </header>
+
+    <div class="featured reveal" id="featured" aria-label="Избранные карты"></div>
+
+    <div class="catalog">
+      <div class="catalog__bar">
+        <div class="chips" id="filters" role="group" aria-label="Фильтр карт"></div>
+        <p class="catalog__count" id="cardCount" role="status"></p>
+      </div>
+      <div class="catalog__grid" id="cardGrid"></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="sec-bg sec-bg--how" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <p class="eyebrow">Как играть</p>
+      <h2 class="sec-title">Просто, как топь</h2>
+      <p class="sec-lead">Правила умещаются в четыре шага. Всё остальное — опыт.</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step reveal">
+        <h3>Соберите колоду</h3>
+        <p>30 карт из 95. Слуги держат стол, заклинания решают ход. Одну карту можно взять не больше двух раз.</p>
+      </li>
+      <li class="step reveal" style="--d:.08s">
+        <h3>Разыгрывайте карты</h3>
+        <p>В первый ход один кристалл маны, дальше — на один больше. Тяните карту на стол или на цель.</p>
+      </li>
+      <li class="step reveal" style="--d:.16s">
+        <h3>Пройдите пять кругов</h3>
+        <p>Сведите героя противника с 30 до нуля. Каждый босс меняет правила боя своим законом.</p>
+      </li>
+      <li class="step reveal" style="--d:.24s">
+        <h3>Откройте «Хтонь»</h3>
+        <p>Пять побед открывают второй круг. Тот же путь, но каждый удар больнее.</p>
+      </li>
+    </ol>
+
+    <div class="how__grid">
+      <div class="how__block reveal">
+        <h3>Ключевые слова</h3>
+        <ul class="keys">
+          <li><b>Оборона</b><span>враг обязан бить этого слугу первым</span></li>
+          <li><b>Оберег</b><span>первый урон не засчитывается</span></li>
+          <li><b>Наскок</b><span>атакует в тот же ход</span></li>
+          <li><b>Заморозка</b><span>слуга пропускает атаку</span></li>
+          <li><b>Яд</b><span>убивает слугу при любом уроне</span></li>
+        </ul>
+      </div>
+      <div class="how__block reveal" style="--d:.1s">
+        <h3>Силы героев</h3>
+        <div class="powers">
+          <article class="power">
+            <img src="art/ui/stat-attack.webp" alt="" width="42" height="42" loading="lazy">
+            <div><b>Охотничий выстрел</b><span>2 маны · 1 урон слуге или герою</span></div>
+          </article>
+          <article class="power">
+            <img src="art/ui/stat-health.webp" alt="" width="42" height="42" loading="lazy">
+            <div><b>Змеиный взгляд</b><span>2 маны · замораживает вашего слугу на ход</span></div>
+          </article>
+        </div>
+        <p class="how__note">Пустую колоду заменит усталость — каждый ход всё больнее.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atmo" id="atmo" aria-label="Атмосфера игры">
+  <div class="sec-bg sec-bg--atmo" aria-hidden="true"></div>
+  <header class="wrap sec-head reveal">
+    <p class="eyebrow">Атмосфера</p>
+    <h2 class="sec-title">Болото, лес, кости</h2>
+    <p class="sec-lead">Сцены из игры. Тяните вбок, чтобы пройти по всем пяти кругам.</p>
+  </header>
+  <div class="atmo__rail" id="atmoRail" tabindex="0" aria-label="Галерея сцен, прокрутите вбок">
+    <figure class="atmo__item"><img src="art/scenes/boss-kikimora-dialogue.webp" alt="Кикимора у чёрной воды" loading="lazy"><figcaption>Кикимора · Тина у порога</figcaption></figure>
+    <figure class="atmo__item"><img src="art/scenes/boss-bolotnik-dialogue-wide.webp" alt="Болотник на чёрной речке" loading="lazy"><figcaption>Болотник · Чёрная речка</figcaption></figure>
+    <figure class="atmo__item"><img src="art/scenes/boss-baba-yaga-dialogue.webp" alt="Баба-Яга в избе на костях" loading="lazy"><figcaption>Баба-Яга · Избушка на костях</figcaption></figure>
+    <figure class="atmo__item"><img src="art/scenes/boss-koschei-dialogue-wide.webp" alt="Кощей в каменном кругу" loading="lazy"><figcaption>Кощей · Каменный круг</figcaption></figure>
+    <figure class="atmo__item"><img src="art/scenes/boss-ur-dialogue.webp" alt="Ур, змеиное сердце" loading="lazy"><figcaption>УР! · Змеиное сердце</figcaption></figure>
+  </div>
+</section>
+
+<section class="final" id="play">
+  <div class="sec-bg sec-bg--final" aria-hidden="true"></div>
+  <div class="wrap final__in reveal">
+    <img class="final__emblem" src="art/ui/load-emblem.webp" alt="" width="120" height="120" loading="lazy">
+    <p class="eyebrow">Сказка начинается</p>
+    <h2 class="sec-title">Болото ждёт охотника</h2>
+    <p class="final__lead">Пять кругов, 95 карт и один змей в конце. Игра бесплатная, вход через профиль ВКонтакте.</p>
+    <a class="btn btn--gold btn--lg" href="https://vk.ru/app54952268" target="_blank" rel="noopener">Играть во ВКонтакте</a>
+    <p class="final__note">Откроется в новой вкладке · ВКонтакте</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <img src="art/ui/menu-sigil.webp" alt="" width="40" height="40" loading="lazy">
+      <p><b>Шушмор. Змеиное сердце</b><span>Карточная битва по повести Олега Амброзиева</span></p>
+    </div>
+    <nav class="foot__links" aria-label="Ссылки">
+      <a href="https://vk.ru/app54952268" target="_blank" rel="noopener">Игра во ВКонтакте</a>
+      <a href="../index.html">Открыть игру на сайте</a>
+      <a href="../help.html">Справка по правилам</a>
+    </nav>
+    <p class="foot__note">Арт, сцены и карты — из игры «Шушмор». Все изображения принадлежат проекту.</p>
+  </div>
+</footer>
+
+<a class="sticky" id="stickyCta" href="https://vk.ru/app54952268" target="_blank" rel="noopener">Играть во ВКонтакте</a>
+
+<div class="modal" id="cardModal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть карту">✕</button>
+    <div class="modal__art"><img id="modalArt" src="" alt=""></div>
+    <div class="modal__info">
+      <p class="modal__kind" id="modalKind"></p>
+      <h3 id="modalName"></h3>
+      <div class="modal__stats" id="modalStats"></div>
+      <p class="modal__text" id="modalText"></p>
+      <div class="modal__keys" id="modalKeys"></div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" id="sceneModal" hidden>
+  <div class="lightbox__box" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Закрыть сцену">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" type="button" aria-label="Предыдущая сцена">‹</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" type="button" aria-label="Следующая сцена">›</button>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+</div>
+
+<script src="js/cards.js?v=2" defer></script>
+<script src="js/app.js?v=16" defer></script>
+</body>
+</html>

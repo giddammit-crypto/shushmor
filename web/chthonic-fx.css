@@ -1,0 +1,785 @@
+/* Chthonic combat FX: charge wind, ward, defense impact. */
+#chthonic-fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1040;
+  pointer-events: none;
+  overflow: visible;
+  contain: layout style;
+}
+
+.cfx-streak {
+  position: absolute;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(226,240,242,.9), rgba(255,255,255,0));
+  transform-origin: left center;
+  filter: blur(.35px);
+  opacity: 0;
+  animation: cfx-streak .62s cubic-bezier(.16,.62,.3,1) forwards;
+  will-change: transform, opacity;
+}
+@keyframes cfx-streak {
+  0%   { opacity: 0; transform: translateX(-18px) scaleX(.18); }
+  22%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(var(--cfx-dx, 90px)) scaleX(1.35); }
+}
+
+.cfx-gust {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(214,232,232,.32), rgba(120,150,150,.12) 45%, transparent 72%);
+  transform: scale(.4);
+  animation: cfx-gust .5s ease-out forwards;
+  mix-blend-mode: screen;
+}
+@keyframes cfx-gust {
+  0%   { opacity: 0; transform: scale(.35); }
+  25%  { opacity: .85; }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+.minion.cfx-dash-glow {
+  animation: cfx-dash-glow .42s ease-out;
+}
+@keyframes cfx-dash-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(220,240,245,0), 0 0 0 rgba(180,220,230,0); }
+  35%  { box-shadow: 0 0 26px 4px rgba(196,226,234,.5), 0 0 4px rgba(255,255,255,.6) inset; }
+  100% { box-shadow: 0 0 0 0 rgba(220,240,245,0); }
+}
+
+.cfx-rune {
+  position: absolute;
+  overflow: visible;
+  transform: translate(-50%,-50%) scale(.6) rotate(-24deg);
+  opacity: 0;
+  animation: cfx-rune-in 1.5s cubic-bezier(.2,.55,.2,1) forwards;
+  filter: drop-shadow(0 0 6px rgba(92,196,150,.55));
+}
+.cfx-rune--outer { animation-name: cfx-rune-in-outer; }
+@keyframes cfx-rune-in {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.55) rotate(-24deg); }
+  18%  { opacity: 1; }
+  72%  { opacity: .95; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.06) rotate(18deg); }
+}
+@keyframes cfx-rune-in-outer {
+  0%   { opacity: 0; transform: translate(-50%,-50%) scale(.7) rotate(30deg); }
+  20%  { opacity: .8; }
+  100% { opacity: 0; transform: translate(-50%,-50%) scale(1.18) rotate(-26deg); }
+}
+
+.cfx-mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 1px;
+  background: #a8e2c2;
+  box-shadow: 0 0 6px rgba(120,220,170,.85);
+  opacity: 0;
+  animation: cfx-mote 1.35s ease-out forwards;
+}
+@keyframes cfx-mote {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.4); }
+  18%  { opacity: .95; }
+  100% { opacity: 0; transform: translate(var(--cfx-mx, 0px), var(--cfx-my, -46px)) scale(.9); }
+}
+
+.cfx-ward-glow {
+  animation: cfx-ward-glow 1.5s ease-out;
+}
+@keyframes cfx-ward-glow {
+  0%   { box-shadow: 0 0 0 0 rgba(80,190,140,0); }
+  25%  { box-shadow: 0 0 22px 5px rgba(72,190,132,.42), 0 0 40px 12px rgba(28,90,64,.28); }
+  100% { box-shadow: 0 0 0 0 rgba(80,190,140,0); }
+}
+
+.cfx-crack {
+  position: absolute;
+  overflow: visible;
+  transform: translate(-50%,-50%);
+  opacity: 0;
+  animation: cfx-crack 1.05s ease-out forwards;
+}
+@keyframes cfx-crack {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  62%  { opacity: .92; }
+  100% { opacity: 0; }
+}
+.cfx-crack path {
+  fill: none;
+  stroke: #e6d9b8;
+  stroke-linecap: round;
+  stroke-dasharray: var(--cfx-len, 90);
+  stroke-dashoffset: var(--cfx-len, 90);
+  animation: cfx-crack-draw .34s ease-out forwards;
+  filter: drop-shadow(0 0 2px rgba(0,0,0,.8));
+}
+@keyframes cfx-crack-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.cfx-dust {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cdbb98;
+  opacity: 0;
+  animation: cfx-dust .8s ease-out forwards;
+}
+@keyframes cfx-dust {
+  0%   { opacity: 0; transform: translate(0,0) scale(.5); }
+  16%  { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--cfx-dx, 0px), var(--cfx-dy, 18px)) scale(.25); }
+}
+
+.cfx-quake {
+  animation: cfx-quake .34s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes cfx-quake {
+  0%,100% { transform: translate(0,0); }
+  15% { transform: translate(-2px,1px); }
+  35% { transform: translate(2px,-1px); }
+  55% { transform: translate(-1px,1px); }
+  75% { transform: translate(1px,-1px); }
+}
+
+.cfx-shield-drop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(110, 235, 175, .7));
+  animation: cfx-drop .42s cubic-bezier(.4, 0, .9, .4) forwards;
+  will-change: transform, opacity;
+}
+@keyframes cfx-drop {
+  0%   { opacity: 0; transform: translate(-50%, -190px) scale(1.5) rotate(-9deg); }
+  12%  { opacity: 1; }
+  76%  { opacity: 1; transform: translate(-50%, -8px) scale(1.03) rotate(0deg); }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(1); }
+}
+
+.cfx-defense-drop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 0 16px rgba(180, 140, 80, .7));
+  animation: cfx-drop .42s cubic-bezier(.4, 0, .9, .4) forwards;
+  will-change: transform, opacity;
+}
+
+.cfx-shock {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid rgba(190, 250, 215, .75);
+  box-shadow: 0 0 18px rgba(120, 230, 175, .45);
+  transform: translate(-50%, -50%) scale(.25);
+  opacity: 0;
+  animation: cfx-shock .55s ease-out forwards;
+}
+@keyframes cfx-shock {
+  0%   { opacity: .95; transform: translate(-50%, -50%) scale(.22); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); }
+}
+
+.cfx-flash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--cfx-x, 50%) var(--cfx-y, 50%), rgba(225, 255, 235, .55), rgba(120, 225, 170, .2) 26%, transparent 58%);
+  opacity: 0;
+  mix-blend-mode: screen;
+  animation: cfx-flash .4s ease-out forwards;
+}
+@keyframes cfx-flash {
+  0%   { opacity: 0; }
+  16%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.cfx-shake { animation: cfx-shake .32s ease-out; }
+@keyframes cfx-shake {
+  0% { transform: translate(0, 0); }
+  15% { transform: translate(-4px, -3px); }
+  30% { transform: translate(4px, 3px); }
+  45% { transform: translate(-3px, 2px); }
+  60% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 0); }
+  100% { transform: translate(0, 0); }
+}
+
+.cfx-vignette {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(6,26,18,.42) 100%);
+  opacity: 0;
+  animation: cfx-vignette 1.1s ease-out forwards;
+}
+@keyframes cfx-vignette {
+  0% { opacity: 0; }
+  22% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cfx-streak, .cfx-gust, .cfx-rune, .cfx-mote, .cfx-crack, .cfx-dust, .cfx-vignette,
+  .cfx-shield-drop, .cfx-shock, .cfx-flash,
+  .minion.cfx-dash-glow, .minion.cfx-ward-glow, .minion.cfx-quake {
+    animation-duration: .01s !important;
+  }
+}
+
+/* Hand fan on hover: spread cards so the player can pick one */
+.hand .card { transform-origin: bottom center; }
+.hand:hover .card + .card { margin-left: calc(var(--cw) * -.18) !important; }
+.hand .card { transition: margin-left .24s ease, transform .24s ease, box-shadow .24s ease; }
+.hand:hover .card:not(:hover):nth-child(1)  { transform: translateY(calc(var(--cw) * -.05)) rotate(-18deg); }
+.hand:hover .card:not(:hover):nth-child(2)  { transform: translateY(calc(var(--cw) * -.09)) rotate(-13deg); }
+.hand:hover .card:not(:hover):nth-child(3)  { transform: translateY(calc(var(--cw) * -.12)) rotate(-8deg); }
+.hand:hover .card:not(:hover):nth-child(4)  { transform: translateY(calc(var(--cw) * -.14)) rotate(-4deg); }
+.hand:hover .card:not(:hover):nth-child(5)  { transform: translateY(calc(var(--cw) * -.14)) rotate(0deg); }
+.hand:hover .card:not(:hover):nth-child(6)  { transform: translateY(calc(var(--cw) * -.12)) rotate(4deg); }
+.hand:hover .card:not(:hover):nth-child(7)  { transform: translateY(calc(var(--cw) * -.09)) rotate(8deg); }
+.hand:hover .card:not(:hover):nth-child(8)  { transform: translateY(calc(var(--cw) * -.05)) rotate(13deg); }
+.hand:hover .card:not(:hover):nth-child(9)  { transform: translateY(calc(var(--cw) * -.02)) rotate(16deg); }
+.hand:hover .card:not(:hover):nth-child(10) { transform: translateY(0) rotate(18deg); }
+
+/* AAA card-play entrances */
+.cfx-summon-burst{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cfx-summon-ring{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid #F2E6D0;box-shadow:0 0 12px #4F7A6B;animation:cfx-summon-ring .42s cubic-bezier(.05,.7,.1,1) forwards;}
+@keyframes cfx-summon-ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(4.5);opacity:0}}
+.cfx-summon-shard{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;background:#F2E6D0;border-radius:2px;box-shadow:0 0 6px #B08A4A;animation:cfx-summon-shard .48s cubic-bezier(.3,0,.8,.15) forwards;}
+@keyframes cfx-summon-shard{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(180deg);opacity:0}}
+.cfx-spell-glow{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:radial-gradient(circle,#F2E6D0 0%,#4F7A6B 40%,transparent 70%);filter:blur(4px);animation:cfx-spell-glow .55s cubic-bezier(.05,.7,.1,1) forwards;}
+@keyframes cfx-spell-glow{0%{transform:scale(.4);opacity:.9}60%{transform:scale(2.2);opacity:.6}100%{transform:scale(3);opacity:0}}
+.cfx-spell-particle{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;background:#B08A4A;border-radius:50%;box-shadow:0 0 8px #F2E6D0;animation:cfx-spell-particle .6s cubic-bezier(.3,0,.8,.15) forwards;}
+@keyframes cfx-spell-particle{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.15);opacity:0}}
+
+.cfx-raster-fx{width:260px;height:260px;object-fit:contain;margin:-130px 0 0 -130px;animation:cfx-raster-in 1.4s cubic-bezier(.05,.7,.1,1) forwards;image-rendering:auto;filter:blur(6px) brightness(1.3);mix-blend-mode:screen;object-fit:contain;}
+@keyframes cfx-raster-in{0%{transform:scale(.7) rotate(-18deg);opacity:0;filter:blur(8px) brightness(1.6)}15%{opacity:.9;filter:blur(2px)}35%{transform:scale(1.08) rotate(4deg);filter:blur(0)}55%{transform:scale(.96) rotate(-2deg)}75%{transform:scale(1.02) rotate(1deg);opacity:1}100%{transform:scale(1.35) rotate(6deg);opacity:0;filter:blur(4px) brightness(1.1)}}
+
+/* Raster sprite-sheet FX: attack impact and card summon rift. */
+.cfx-strip-wrap {
+  position: absolute;
+  width: 256px;
+  height: 256px;
+  margin: -128px 0 0 -128px;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+.cfx-strip-pop {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+}
+.cfx-strip {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-size: 2048px 256px;
+  background-position: 0 0;
+  image-rendering: auto;
+}
+.cfx-strip--attack { background-image: url('./art/vfx/attack-strip.png'); animation: cfx-frames-attack .32s linear forwards; }
+.cfx-strip--summon { background-image: url('./art/vfx/summon-strip.png'); animation: cfx-frames-summon .36s linear forwards; }
+.cfx-strip-pop--attack { animation: cfx-pop-attack .32s cubic-bezier(.05,.7,.1,1) forwards; }
+.cfx-strip-pop--summon { animation: cfx-pop-summon .36s cubic-bezier(.05,.7,.1,1) forwards; }
+
+@keyframes cfx-frames-attack {
+  0%     { background-position: 0 0;      animation-timing-function: steps(1,end); }
+  12.5%  { background-position: -256px 0; animation-timing-function: steps(1,end); }
+  25%    { background-position: -512px 0; animation-timing-function: steps(1,end); }
+  34.4%  { background-position: -768px 0; animation-timing-function: steps(1,end); }
+  43.75% { background-position: -1024px 0; animation-timing-function: steps(1,end); }
+  56.25% { background-position: -1280px 0; animation-timing-function: steps(1,end); }
+  70.3%  { background-position: -1536px 0; animation-timing-function: steps(1,end); }
+  84.4%  { background-position: -1792px 0; animation-timing-function: steps(1,end); }
+  100%   { background-position: -1792px 0; }
+}
+@keyframes cfx-frames-summon {
+  0%     { background-position: 0 0;      animation-timing-function: steps(1,end); }
+  13.9%  { background-position: -256px 0; animation-timing-function: steps(1,end); }
+  23.6%  { background-position: -512px 0; animation-timing-function: steps(1,end); }
+  33.3%  { background-position: -768px 0; animation-timing-function: steps(1,end); }
+  44.4%  { background-position: -1024px 0; animation-timing-function: steps(1,end); }
+  58.3%  { background-position: -1280px 0; animation-timing-function: steps(1,end); }
+  73.6%  { background-position: -1536px 0; animation-timing-function: steps(1,end); }
+  88.9%  { background-position: -1792px 0; animation-timing-function: steps(1,end); }
+  100%   { background-position: -1792px 0; }
+}
+@keyframes cfx-pop-attack {
+  0%   { opacity: .15; transform: scale(.90); }
+  18%  { opacity: 1;   transform: scale(.98); }
+  45%  { opacity: 1;   transform: scale(1.28); }
+  54%  { opacity: 1;   transform: scale(1.28); }
+  66%  { opacity: 1;   transform: scale(1.10); }
+  100% { opacity: 0;   transform: scale(1.0); }
+}
+@keyframes cfx-pop-summon {
+  0%   { opacity: 0; transform: scale(.78) translateY(18px); }
+  30%  { opacity: 1; transform: scale(1.02) translateY(3px); }
+  58%  { opacity: 1; transform: scale(1.05) translateY(0); }
+  100% { opacity: 0; transform: scale(1.0) translateY(0); }
+}
+.cfx-strip--still {
+  animation: none !important;
+  background-position: -768px 0 !important;
+  opacity: .9;
+}
+
+/* Carved oak frame around the battle field. */
+.field-frame {
+  --ff: clamp(14px, 1.5vw, 22px);
+  --fc: calc(var(--ff) * 1.6);
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+.field-frame__h,
+.field-frame__v {
+  position: absolute;
+  pointer-events: none;
+}
+.field-frame__h {
+  left: 0;
+  right: 0;
+  height: var(--ff);
+  background-image: url('./art/ui/frame-h.png?v=20261210-1');
+  background-repeat: repeat-x;
+  background-size: calc(var(--ff) * 5.3333) var(--ff);
+}
+.field-frame__h--top { top: 0; }
+.field-frame__h--bottom { bottom: 0; }
+.field-frame__v {
+  top: 0;
+  bottom: 0;
+  width: var(--ff);
+  background-image: url('./art/ui/frame-v.png?v=20261210-1');
+  background-repeat: repeat-y;
+  background-size: var(--ff) calc(var(--ff) * 5.3333);
+}
+.field-frame__v--left { left: 0; }
+.field-frame__v--right { right: 0; }
+.field-frame__c {
+  position: absolute;
+  width: var(--fc);
+  height: var(--fc);
+  background-image: url('./art/ui/frame-corner.png?v=20261210-1');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+}
+.field-frame__c--tl { left: 0; top: 0; }
+.field-frame__c--tr { right: 0; top: 0; }
+.field-frame__c--br { right: 0; bottom: 0; }
+.field-frame__c--bl { left: 0; bottom: 0; }
+
+@media (max-width: 640px) {
+  .field-frame { --ff: 13px; --fc: 21px; }
+}
+
+/* Old cracked wood under the player's hand */
+.hand {
+  background-color: #1e100b !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(26, 14, 10, .72) 0%,
+      rgba(26, 14, 10, .30) 10%,
+      rgba(26, 14, 10, .06) 34%,
+      rgba(26, 14, 10, .05) 62%,
+      rgba(26, 14, 10, .46) 88%,
+      rgba(22, 12, 9, .78) 100%),
+    url('./art/ui/hand-wood.webp?v=20261210-3') !important;
+  background-size: cover !important;
+  background-position: center 78% !important;
+  background-repeat: no-repeat !important;
+  box-shadow:
+    inset 0 10px 18px rgba(0, 0, 0, .28),
+    inset 0 -10px 18px rgba(0, 0, 0, .36);
+}
+
+/* Wooden command bar at the top */
+.topbar {
+  background-color: #1e100b !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(18, 10, 7, .70) 0%,
+      rgba(18, 10, 7, .22) 45%,
+      rgba(18, 10, 7, .62) 100%),
+    url('./art/ui/hand-wood.webp?v=20261210-3') !important;
+  background-size: cover !important;
+  background-position: center 26% !important;
+  background-repeat: no-repeat !important;
+  box-shadow: inset 0 -10px 18px rgba(0, 0, 0, .32);
+}
+.topbar__brand,
+.topbar__turn {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .78), 0 0 8px rgba(0, 0, 0, .45);
+}
+.topbar__turn {
+  color: #cfc0a0 !important;
+}
+.topbar .icon-btn {
+  width: 34px !important;
+  height: 34px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  box-shadow: none !important;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .55));
+  transition: filter .15s ease, transform .15s ease;
+}
+.topbar .icon-btn[aria-label="Журнал боя"] {
+  background-image: url('./art/ui/btn-menu.png?v=20261210-1') !important;
+}
+.topbar .icon-btn[aria-label="Как играть"] {
+  background-image: url('./art/ui/btn-help.png?v=20261210-1') !important;
+}
+.topbar .icon-btn[aria-label="Пауза"] {
+  background-image: url('./art/ui/btn-pause.png?v=20261210-1') !important;
+}
+.topbar .icon-btn:hover,
+.topbar .icon-btn:focus-visible {
+  border: 0 !important;
+  background-color: transparent !important;
+  color: transparent !important;
+  filter: drop-shadow(0 0 7px rgba(217, 187, 125, .35)) brightness(1.12);
+  transform: translateY(-1px);
+}
+.topbar .icon-btn:focus-visible {
+  outline: 1px solid rgba(217, 187, 125, .75);
+  outline-offset: 2px;
+}
+
+/* Light oak battle field with a carved ouroboros */
+.table {
+  background-color: #9a7a54 !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(40, 24, 14, .10) 0%,
+      rgba(40, 24, 14, 0) 16%,
+      rgba(40, 24, 14, 0) 84%,
+      rgba(40, 24, 14, .14) 100%),
+    url('./art/ui/field-wood.webp?v=20261210-2') !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+.table:before {
+  background:
+    linear-gradient(180deg,
+      rgba(12, 7, 4, .18) 0%,
+      rgba(12, 7, 4, 0) 18%,
+      rgba(12, 7, 4, 0) 82%,
+      rgba(12, 7, 4, .20) 100%),
+    radial-gradient(at 50% 42%,
+      rgba(10, 6, 4, 0) 0%,
+      rgba(10, 6, 4, .12) 72%,
+      rgba(10, 6, 4, .30) 100%) !important;
+}
+.table:after {
+  box-shadow: inset 0 0 70px rgba(24, 14, 8, .25) !important;
+}
+.table__mist {
+  opacity: .32 !important;
+}
+.board__empty {
+  color: rgba(214, 201, 170, .78) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+}
+.mid__hint {
+  color: #d9bb7d !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .65);
+}
+.mid__ornament {
+  background: linear-gradient(90deg, transparent, rgba(217, 187, 125, .42), transparent) !important;
+}
+
+/* Hide the boss phase banner in battle */
+.sx-phase {
+  display: none !important;
+}
+
+
+/* Volumetric smoke around a hero portrait on heal (2s) */
+.hero-smoke {
+  position: fixed;
+  z-index: 80;
+  width: calc(var(--d) * 1.9);
+  height: calc(var(--d) * 1.9);
+  margin-left: calc(var(--d) * -0.95);
+  margin-top: calc(var(--d) * -0.95);
+  pointer-events: none;
+  perspective: calc(var(--d) * 3);
+  transform-style: preserve-3d;
+}
+.hero-smoke::before {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(198, 232, 184, .28), rgba(120, 160, 120, .12) 46%, rgba(80, 110, 80, 0) 72%);
+  animation: heroSmokeHalo 1.9s ease-out forwards;
+}
+.hero-smoke i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--d) * var(--sz));
+  height: calc(var(--d) * var(--sz));
+  margin-left: calc(var(--d) * var(--sz) * -0.5);
+  margin-top: calc(var(--d) * var(--sz) * -0.5);
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%,
+    rgba(240, 248, 230, .52),
+    rgba(196, 214, 180, .34) 32%,
+    rgba(124, 146, 116, .22) 55%,
+    rgba(62, 78, 58, .1) 70%,
+    rgba(30, 38, 28, 0) 82%);
+  filter: blur(var(--blur));
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(.35);
+  animation: heroSmokeOut var(--dur) ease-out var(--delay) forwards;
+  will-change: transform, opacity;
+}
+@keyframes heroSmokeOut {
+  0% { opacity: 0; transform: translate3d(calc(var(--x) * .62), calc(var(--y) * .62), 0) scale(.55) rotate(0deg); }
+  18% { opacity: .88; }
+  55% { opacity: .6; }
+  100% { opacity: 0; transform: translate3d(var(--x), var(--y), var(--z)) scale(1.18) rotate(var(--rot)); }
+}
+@keyframes heroSmokeHalo {
+  0% { opacity: 0; transform: scale(.72); }
+  25% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-smoke { display: none; }
+}
+
+/* Four volumetric hit effects on minion cards */
+.minion.is-hit { animation: none !important; }
+.minion.is-hit::after { display: none !important; }
+
+.chit-hit {
+  position: fixed;
+  z-index: 86;
+  pointer-events: none;
+  perspective: calc(var(--s) * 2.6);
+  transform-style: preserve-3d;
+}
+
+/* 1. Cracked card */
+.chit-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  clip-path: circle(49% at 50% 50%);
+  animation: chitCracksFade .3s ease-in .46s forwards;
+}
+.chit-crack {
+  fill: none;
+  stroke: rgba(255, 231, 190, .85);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chitCrackDraw .26s ease-out forwards;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .85));
+}
+.chit-crack--deep {
+  stroke: rgba(22, 13, 7, .82);
+  stroke-width: 1.9;
+  filter: none;
+  vector-effect: non-scaling-stroke;
+}
+.chit-pit {
+  fill: rgba(255, 226, 176, .85);
+  animation: chitPit .5s ease-out forwards;
+}
+@keyframes chitCrackDraw { to { stroke-dashoffset: 0; } }
+@keyframes chitCracksFade { to { opacity: 0; } }
+@keyframes chitPit {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  100% { opacity: .25; }
+}
+
+/* 2. Wood splinters */
+.chit-impact {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .7);
+  height: calc(var(--s) * .7);
+  margin-left: calc(var(--s) * -.35);
+  margin-top: calc(var(--s) * -.35);
+  border-radius: 50%;
+  box-shadow: 0 0 calc(var(--s) * .16) rgba(20, 10, 4, .55), inset 0 0 calc(var(--s) * .1) rgba(20, 10, 4, .45);
+  background: radial-gradient(circle, rgba(24, 14, 6, .45), rgba(24, 14, 6, 0) 68%);
+  animation: chitImpact .26s ease-out forwards;
+}
+.chit-wood {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--w);
+  height: var(--h);
+  margin-left: calc(var(--w) * -0.5);
+  margin-top: calc(var(--h) * -0.5);
+  border-radius: 1px;
+  background: linear-gradient(105deg, #f2e0b4 0%, #c9ab73 30%, #7d6033 68%, #3b2b15 100%);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 3px rgba(255, 214, 150, .18);
+  backface-visibility: visible;
+  transform-style: preserve-3d;
+  animation: chitSplinter .66s cubic-bezier(.16, .72, .28, 1) var(--delay) forwards;
+}
+@keyframes chitSplinter {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0deg) scale(.4); }
+  12% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), var(--tz)) rotate(var(--rz)) rotateX(var(--rx)) scale(.92); }
+}
+@keyframes chitImpact {
+  0% { opacity: 0; transform: scale(.55); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+/* 3. Shockwave */
+.chit-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .34);
+  height: calc(var(--s) * .34);
+  margin-left: calc(var(--s) * -.17);
+  margin-top: calc(var(--s) * -.17);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 220, .92), rgba(255, 188, 98, .42) 42%, rgba(176, 76, 26, 0) 74%);
+  animation: chitCore .4s ease-out forwards;
+}
+.chit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .96);
+  height: calc(var(--s) * .96);
+  margin-left: calc(var(--s) * -.48);
+  margin-top: calc(var(--s) * -.48);
+  border-radius: 50%;
+  border: calc(var(--s) * .028) solid rgba(255, 224, 170, .9);
+  box-shadow: 0 0 calc(var(--s) * .22) rgba(255, 140, 60, .5), inset 0 0 calc(var(--s) * .14) rgba(255, 200, 130, .4);
+  opacity: 0;
+  animation: chitRing .62s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+.chit-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .026);
+  height: calc(var(--s) * .026);
+  margin-left: calc(var(--s) * -.013);
+  margin-top: calc(var(--s) * -.013);
+  border-radius: 50%;
+  background: #ffd59a;
+  box-shadow: 0 0 6px rgba(255, 170, 90, .9);
+  animation: chitSpark .5s ease-out var(--delay) forwards;
+}
+@keyframes chitCore {
+  0% { opacity: .1; transform: scale(.35); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+@keyframes chitRing {
+  0% { opacity: .95; transform: rotateX(72deg) scale(.24); }
+  70% { opacity: .45; }
+  100% { opacity: 0; transform: rotateX(72deg) scale(1.5); }
+}
+@keyframes chitSpark {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), calc(var(--s) * .22)) scale(.4); }
+}
+
+/* 4. Ash blast */
+.chit-heat {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .84);
+  height: calc(var(--s) * .84);
+  margin-left: calc(var(--s) * -.42);
+  margin-top: calc(var(--s) * -.42);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 128, 64, .62), rgba(160, 46, 22, .24) 44%, rgba(40, 10, 6, 0) 70%);
+  animation: chitHeat .55s ease-out forwards;
+}
+.chit-puff {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--sz);
+  height: var(--sz);
+  margin-left: calc(var(--sz) * -.5);
+  margin-top: calc(var(--sz) * -.5);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 36%, rgba(134, 128, 118, .58), rgba(74, 70, 63, .4) 45%, rgba(32, 30, 27, .16) 68%, rgba(12, 12, 11, 0) 82%);
+  filter: blur(calc(var(--s) * .034));
+  opacity: 0;
+  animation: chitPuff .8s ease-out var(--delay) forwards;
+}
+.chit-speck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .022);
+  height: calc(var(--s) * .022);
+  border-radius: 50%;
+  background: #e8dcc2;
+  box-shadow: 0 0 5px rgba(255, 180, 110, .55);
+  animation: chitSpeck .7s ease-out var(--delay) forwards;
+}
+@keyframes chitHeat {
+  0% { opacity: 0; transform: scale(.5); }
+  25% { opacity: .95; }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+@keyframes chitPuff {
+  0% { opacity: 0; transform: translate3d(calc(var(--tx) * .45), calc(var(--ty) * .45), 0) scale(.5); }
+  22% { opacity: .72; }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), var(--tz)) scale(1.25); }
+}
+@keyframes chitSpeck {
+  0% { opacity: 1; transform: translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: translate3d(var(--tx), var(--ty), 0); }
+}
+
+/* Card recoil, shared by all four effects */
+.minion.chit-recoil {
+  animation: chitRecoil .52s cubic-bezier(.2, .8, .3, 1) !important;
+}
+@keyframes chitRecoil {
+  0% { transform: perspective(420px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
+  22% { transform: perspective(420px) translate3d(0, 2px, 16px) rotateX(12deg) rotateY(-8deg) scale(1.04); }
+  55% { transform: perspective(420px) translate3d(0, -1px, 4px) rotateX(-5deg) rotateY(4deg); }
+  100% { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chit-hit { display: none; }
+}

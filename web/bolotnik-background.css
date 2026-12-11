@@ -1,0 +1,7 @@
+.app.is-boss-theme-2,.app.is-boss-theme-3,.app.is-boss-theme-4,.app.is-boss-theme-5{background-image:linear-gradient(180deg,rgba(3,8,7,.13),rgba(3,8,7,.08) 50%,rgba(3,8,7,.23)),var(--boss-backdrop)!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important}
+.app.is-boss-theme-2{--boss-backdrop:url('./art/ui/bolotnik-battle-background.webp')}
+.app.is-boss-theme-3{--boss-backdrop:url('./art/ui/baba-yaga-battle-background.webp')}
+.app.is-boss-theme-4{--boss-backdrop:url('./art/ui/koschei-battle-background.webp')}
+.app.is-boss-theme-5{--boss-backdrop:url('./art/ui/ur-battle-background.webp')}
+@media (orientation:portrait){.app.is-boss-theme-2,.app.is-boss-theme-3,.app.is-boss-theme-4,.app.is-boss-theme-5{background-position:center center!important}}
+@media (max-width:899px){.app[class*='is-boss-theme-'] .topbar{background-image:linear-gradient(rgba(3,8,7,.55),rgba(3,8,7,.72)),var(--boss-backdrop);background-size:cover;background-position:center 25%}}

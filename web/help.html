@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Справка — Шушмор</title>
+<link rel="stylesheet" href="./visual-v1.css">
+<style>
+  body { background:#0e0c09; color:#efe6cf; font-family: Georgia, serif; margin:0; padding:0; }
+  * { scrollbar-width: thin; scrollbar-color: #6c5428 rgba(5, 9, 6, .85); }
+  *::-webkit-scrollbar { width: 9px; height: 9px; }
+  *::-webkit-scrollbar-track { background: rgba(5, 9, 6, .85); border-left: 1px solid rgba(217, 187, 125, .14); }
+  *::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #a98d55, #6c5428); border: 1px solid rgba(217, 187, 125, .35); border-radius: 6px; }
+  *::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #d9bb7d, #a98d55); }
+  *::-webkit-scrollbar-corner { background: rgba(5, 9, 6, .85); }
+
+  .help-wrap { max-width:1200px; margin:0 auto; padding:24px 16px 64px; }
+  .help-title { font-size:42px; letter-spacing:2px; text-align:center; margin:0 0 8px; color:#c9a86a; text-shadow:0 2px 8px #000; }
+  .help-sub { text-align:center; opacity:.75; margin:0 0 32px; }
+  .help-section { margin:40px 0; }
+  .help-section h2 { color:#c9a86a; border-bottom:1px solid #3a3020; padding-bottom:8px; }
+  .rules ol { line-height:1.7; }
+  .rules li { margin:6px 0; }
+  .cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+  .card-tile { background:#1a1911; border:1px solid #3a3020; border-radius:8px; padding:10px; text-align:center; }
+  .card-tile img { width:100%; height:auto; border-radius:6px; display:block; }
+  .card-tile .name { font-weight:bold; margin:8px 0 2px; color:#e8d9b0; }
+  .card-tile .meta { font-size:12px; opacity:.7; margin:2px 0; }
+  .card-tile .text { font-size:13px; margin:6px 0 0; opacity:.9; }
+  .boss-tile { display:flex; gap:16px; background:#1a1911; border:1px solid #3a3020; border-radius:8px; padding:16px; margin:16px 0; }
+  .boss-tile img { width:160px; height:160px; object-fit:cover; border-radius:8px; }
+  .boss-tile .info h3 { margin:0 0 4px; color:#c9a86a; }
+  .boss-tile .rule { font-style:italic; opacity:.85; margin:8px 0; }
+  .boss-tile .desc { opacity:.9; line-height:1.6; }
+  .back-link { display:inline-block; margin:16px 0; color:#c9a86a; text-decoration:none; }
+  .back-link:hover { text-decoration:underline; }
+  .filter-bar { margin:16px 0; display:flex; gap:8px; flex-wrap:wrap; }
+  .filter-bar button { background:#2a2418; color:#efe6cf; border:1px solid #3a3020; padding:6px 12px; border-radius:4px; cursor:pointer; }
+  .filter-bar button.active { background:#c9a86a; color:#1a1911; }
+</style>
+</head>
+<body>
+<div class="help-wrap">
+  <a class="back-link" href="./index.html">← Назад в игру</a>
+  <h1 class="help-title">Справка</h1>
+  <p class="help-sub">Шушмор — карточная битва по повести Олега Амброзиева</p>
+
+  <section class="help-section rules">
+    <h2>Правила игры</h2>
+    <ol>
+      <li>Сведите здоровье героя противника с 30 до нуля.</li>
+      <li>У каждого героя своя сила за 2 маны и колода из 30 карт.</li>
+      <li>В первый ход у вас 1 кристалл маны, каждый следующий ход — на один больше (до 10).</li>
+      <li>Слуги выходят на стол и атакуют со следующего хода. Ключевое слово «Наскок» позволяет бить сразу.</li>
+      <li>Тяните карту из руки на стол или прямо на цель — появится дуговая стрелка. Отпустите над целью, чтобы разыграть карту. Можно и просто нажать карту, а затем цель.</li>
+      <li>Атака: потяните своего слугу на вражеского слугу или героя либо нажмите слугу, затем цель.</li>
+      <li>«Оборона» заставляет врага бить этого слугу первым.</li>
+      <li>Пустую колоду заменит усталость — каждый ход всё больнее.</li>
+    </ol>
+    <h3>Ключевые слова</h3>
+    <ul>
+      <li><b>Оборона</b> — враг обязан атаковать этого слугу первым.</li>
+      <li><b>Оберег</b> — первый урон слуге не засчитывается.</li>
+      <li><b>Наскок</b> — может атаковать в тот же ход, когда вышел.</li>
+      <li><b>Заморозка</b> — слуга пропускает следующую атаку.</li>
+      <li><b>Яд</b> — убивает слугу при любом уроне.</li>
+      <li><b>Провокация</b> — то же, что Оборона.</li>
+    </ul>
+    <h3>Силы героев</h3>
+    <ul>
+      <li><b>Охотничий выстрел</b> — 2 маны, 1 урон вражескому слуге или герою.</li>
+      <li><b>Змеиный взгляд</b> — 2 маны, замораживает вашего слугу на один ход.</li>
+    </ul>
+  </section>
+
+  <section class="help-section">
+    <h2>Боссы кампании</h2>
+    <div id="bosses"></div>
+  </section>
+
+  <section class="help-section">
+    <h2>Карты</h2>
+    <div class="filter-bar" id="filters"></div>
+    <div class="cards-grid" id="cards"></div>
+  </section>
+</div>
+
+<script>
+const CARDS = {"tina": {"id": "tina", "name": "Тина", "cost": 2, "kind": "spell", "rarity": "common", "text": "Дайте слуге +0/+3 и Оборону.", "target": "friendlyMinion", "spell": {"type": "buffTaunt", "attack": 0, "health": 3}}, "drowned": {"id": "drowned", "name": "Утопленник", "cost": 3, "kind": "minion", "attack": 2, "health": 4, "keywords": ["taunt"], "rarity": "rare", "text": "Навет: возьмите карту.", "target": "none", "deathrattle": {"type": "draw", "amount": 1}}, "brod": {"id": "brod", "name": "Плата за брод", "cost": 2, "kind": "spell", "rarity": "common", "text": "Нанесите 2 урона слуге. Восстановите 2 здоровья герою.", "target": "anyMinion", "spell": {"type": "drain", "amount": 2}}, "pamyat": {"id": "pamyat", "name": "Память в корнях", "cost": 4, "kind": "minion", "attack": 2, "health": 6, "keywords": ["taunt"], "rarity": "rare", "text": "Заклятье: возьмите карту.", "target": "none", "battlecry": {"type": "draw", "amount": 1}}, "kostigla": {"id": "kostigla", "name": "Костяная игла", "cost": 2, "kind": "spell", "rarity": "common", "text": "Нанесите 2 урона слуге.", "target": "anyMinion", "spell": {"type": "damage", "amount": 2}}, "trikarty": {"id": "trikarty", "name": "Три карты", "cost": 4, "kind": "spell", "rarity": "rare", "text": "Возьмите 3 карты.", "target": "none", "spell": {"type": "draw", "amount": 3}}, "igla": {"id": "igla", "name": "Игла в яйце", "cost": 2, "kind": "spell", "rarity": "rare", "text": "Дайте дружескому слуге Оберег.", "target": "friendlyMinion", "spell": {"type": "divineShield"}}, "krug": {"id": "krug", "name": "Каменный круг", "cost": 4, "kind": "spell", "rarity": "rare", "text": "Дайте слуге +1/+4 и Оборону.", "target": "friendlyMinion", "spell": {"type": "buffTaunt", "attack": 1, "health": 4}}, "cheshuya": {"id": "cheshuya", "name": "Чешуя Ура", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Восстановите 2 здоровья всем своим слугам.", "target": "none", "spell": {"type": "healAllFriendlyMinions", "amount": 2}}, "ukus": {"id": "ukus", "name": "Укус Ура", "cost": 3, "kind": "spell", "rarity": "epic", "text": "Нанесите 3 урона слуге. Восстановите 3 здоровья герою.", "target": "anyMinion", "spell": {"type": "drain", "amount": 3}}, "domovoi": {"id": "domovoi", "name": "Домовой", "cost": 1, "kind": "minion", "attack": 1, "health": 2, "keywords": ["taunt"], "rarity": "common", "text": "Оборона.", "target": "none"}, "bannik": {"id": "bannik", "name": "Банник", "cost": 2, "kind": "minion", "attack": 1, "health": 4, "keywords": ["taunt"], "rarity": "common", "text": "Оборона.", "target": "none"}, "znahar": {"id": "znahar", "name": "Знахарь", "cost": 2, "kind": "minion", "attack": 2, "health": 2, "rarity": "common", "text": "Заклятье: восстановите 3 здоровья герою.", "target": "none", "battlecry": {"type": "healHero", "amount": 3}}, "alyosha": {"id": "alyosha", "name": "Алёша Попович", "cost": 2, "kind": "minion", "attack": 3, "health": 2, "rarity": "common", "text": "", "target": "none"}, "kikimora": {"id": "kikimora", "name": "Кикимора", "cost": 2, "kind": "minion", "attack": 2, "health": 2, "rarity": "common", "text": "Навет: нанесите 1 урон герою врага.", "target": "none", "deathrattle": {"type": "damageEnemyHero", "amount": 1}}, "volkolak": {"id": "volkolak", "name": "Волколак", "cost": 3, "kind": "minion", "attack": 3, "health": 2, "keywords": ["charge"], "rarity": "rare", "text": "Наскок.", "target": "none"}, "bolotnik": {"id": "bolotnik", "name": "Болотник", "cost": 3, "kind": "minion", "attack": 2, "health": 5, "keywords": ["taunt"], "rarity": "common", "text": "Оборона.", "target": "none"}, "kotbayun": {"id": "kotbayun", "name": "Кот Баюн", "cost": 3, "kind": "minion", "attack": 2, "health": 2, "rarity": "rare", "text": "Заклятье: заморозьте вражеского слугу на 1 ход.", "target": "enemyMinion", "battlecry": {"type": "freeze"}}, "vedma": {"id": "vedma", "name": "Ведьма", "cost": 4, "kind": "minion", "attack": 3, "health": 4, "rarity": "rare", "text": "Заклятье: нанесите 2 урона слуге.", "target": "anyMinion", "battlecry": {"type": "damage", "amount": 2}}, "sadko": {"id": "sadko", "name": "Садко", "cost": 4, "kind": "minion", "attack": 3, "health": 4, "rarity": "rare", "text": "Заклятье: возьмите карту.", "target": "none", "battlecry": {"type": "draw", "amount": 1}}, "vodyanoy": {"id": "vodyanoy", "name": "Водяной", "cost": 5, "kind": "minion", "attack": 3, "health": 6, "keywords": ["taunt"], "rarity": "rare", "text": "Оборона.", "target": "none"}, "baba": {"id": "baba", "name": "Баба-Яга", "cost": 5, "kind": "minion", "attack": 4, "health": 4, "rarity": "epic", "text": "Заклятье: добавьте случайное заклинание в руку.", "target": "none", "battlecry": {"type": "randomSpell"}}, "dobrynya": {"id": "dobrynya", "name": "Добрыня Никитич", "cost": 5, "kind": "minion", "attack": 4, "health": 4, "keywords": ["divine"], "rarity": "epic", "text": "Оберег.", "target": "none"}, "ilya": {"id": "ilya", "name": "Илья Муромец", "cost": 6, "kind": "minion", "attack": 5, "health": 7, "keywords": ["taunt"], "rarity": "epic", "text": "Оборона.", "target": "none"}, "marya": {"id": "marya", "name": "Марья Моревна", "cost": 6, "kind": "minion", "attack": 5, "health": 5, "keywords": ["charge"], "rarity": "epic", "text": "Наскок.", "target": "none"}, "leshy": {"id": "leshy", "name": "Леший", "cost": 6, "kind": "minion", "attack": 4, "health": 7, "keywords": ["taunt"], "rarity": "rare", "text": "Оборона.", "target": "none"}, "koshchey": {"id": "koshchey", "name": "Кощей Бессмертный", "cost": 7, "kind": "minion", "attack": 6, "health": 5, "rarity": "legend", "text": "Навет: нанесите 5 урона герою врага.", "target": "none", "deathrattle": {"type": "damageEnemyHero", "amount": 5}}, "chudo": {"id": "chudo", "name": "Чудо-Юдо", "cost": 7, "kind": "minion", "attack": 7, "health": 7, "keywords": ["taunt"], "rarity": "epic", "text": "Оборона.", "target": "none"}, "zmey": {"id": "zmey", "name": "Змей Горыныч", "cost": 8, "kind": "minion", "attack": 7, "health": 7, "rarity": "legend", "text": "Заклятье: нанесите 2 урона всем вражеским слугам.", "target": "none", "battlecry": {"type": "damageAllEnemyMinions", "amount": 2}}, "milava": {"id": "milava", "name": "Милава", "cost": 4, "kind": "minion", "attack": 3, "health": 5, "rarity": "legend", "text": "Заклятье: заморозьте вражеского слугу на 1 ход.", "target": "enemyMinion", "battlecry": {"type": "freeze"}}, "gordey": {"id": "gordey", "name": "Гордей, ведьмак", "cost": 5, "kind": "minion", "attack": 4, "health": 5, "rarity": "legend", "text": "Заклятье: нанесите 2 урона слуге.", "target": "anyMinion", "battlecry": {"type": "damage", "amount": 2}}, "vsevolod": {"id": "vsevolod", "name": "Всеволод, пропавший", "cost": 6, "kind": "minion", "attack": 5, "health": 6, "rarity": "legend", "text": "Заклятье: возьмите 2 карты.", "target": "none", "battlecry": {"type": "draw", "amount": 2}}, "vedana": {"id": "vedana", "name": "Ведана", "cost": 3, "kind": "minion", "attack": 2, "health": 4, "rarity": "epic", "text": "Заклятье: восстановите 4 здоровья герою.", "target": "none", "battlecry": {"type": "healHero", "amount": 4}}, "lights": {"id": "lights", "name": "Лесные огоньки", "cost": 2, "kind": "minion", "attack": 1, "health": 3, "rarity": "rare", "text": "Навет: нанесите 1 урон всем вражеским слугам.", "target": "none", "deathrattle": {"type": "damageAllEnemyMinions", "amount": 1}}, "megalith": {"id": "megalith", "name": "Мегалит", "cost": 2, "kind": "minion", "attack": 0, "health": 5, "keywords": ["taunt"], "rarity": "common", "text": "Оборона.", "target": "none"}, "poloz": {"id": "poloz", "name": "Полоз", "cost": 4, "kind": "minion", "attack": 4, "health": 5, "keywords": ["taunt"], "rarity": "rare", "text": "Оборона.", "target": "none"}, "priest": {"id": "priest", "name": "Змеиный жрец", "cost": 6, "kind": "minion", "attack": 4, "health": 5, "rarity": "legend", "text": "Заклятье: заморозьте всех вражеских слуг на 1 ход.", "target": "none", "battlecry": {"type": "freezeAllEnemyMinions"}}, "sglaz": {"id": "sglaz", "name": "Сглаз", "cost": 1, "kind": "spell", "rarity": "common", "text": "Нанесите 1 урон слуге.", "target": "anyMinion", "spell": {"type": "damage", "amount": 1}}, "obrereg": {"id": "obrereg", "name": "Оберег", "cost": 1, "kind": "spell", "rarity": "common", "text": "Дайте дружескому слуге Оберег.", "target": "friendlyMinion", "spell": {"type": "divineShield"}}, "porcha": {"id": "porcha", "name": "Порча", "cost": 2, "kind": "spell", "rarity": "common", "text": "Нанесите 3 урона слуге.", "target": "anyMinion", "spell": {"type": "damage", "amount": 3}}, "stuzha": {"id": "stuzha", "name": "Стужа", "cost": 2, "kind": "spell", "rarity": "common", "text": "Заморозьте вражеского слугу на 1 ход.", "target": "enemyMinion", "spell": {"type": "freeze"}}, "zhivaya": {"id": "zhivaya", "name": "Живая вода", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Восстановите 8 здоровья герою.", "target": "none", "spell": {"type": "healHero", "amount": 8}}, "nagovor": {"id": "nagovor", "name": "Наговор", "cost": 3, "kind": "spell", "rarity": "common", "text": "Возьмите 2 карты.", "target": "none", "spell": {"type": "draw", "amount": 2}}, "morok": {"id": "morok", "name": "Морок", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Верните вражеского слугу в руку.", "target": "enemyMinion", "spell": {"type": "returnToHand"}}, "grom": {"id": "grom", "name": "Гром Перуна", "cost": 5, "kind": "spell", "rarity": "epic", "text": "Нанесите 2 урона всем вражеским слугам.", "target": "none", "spell": {"type": "damageAllEnemyMinions", "amount": 2}}, "snakeheart": {"id": "snakeheart", "name": "Змеиное сердце", "cost": 4, "kind": "spell", "rarity": "legend", "text": "Нанесите 4 урона слуге. Восстановите 4 здоровья герою.", "target": "anyMinion", "spell": {"type": "drain", "amount": 4}}, "iznan": {"id": "iznan", "name": "Изнань", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Заморозьте всех вражеских слуг.", "target": "none", "spell": {"type": "freezeAllEnemyMinions"}}, "sanctuary": {"id": "sanctuary", "name": "Святилище Ура", "cost": 2, "kind": "spell", "rarity": "rare", "text": "Дайте дружескому слуге +0/+2 и Оборону.", "target": "friendlyMinion", "spell": {"type": "buffTaunt", "attack": 0, "health": 2}}, "blackriver": {"id": "blackriver", "name": "Чёрная речка", "cost": 3, "kind": "spell", "rarity": "common", "text": "Восстановите 3 здоровья всем своим слугам.", "target": "none", "spell": {"type": "healAllFriendlyMinions", "amount": 3}}, "krovavayaluna": {"id": "krovavayaluna", "name": "Кровавая луна", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Болезнь: нанесите 4 урона герою врага.", "target": "none", "spell": {"type": "damageEnemyHero", "amount": 4}}, "chernayaporcha": {"id": "chernayaporcha", "name": "Чёрная порча", "cost": 4, "kind": "spell", "rarity": "epic", "text": "Болезнь: нанесите 5 урона слуге.", "target": "anyMinion", "spell": {"type": "damage", "amount": 5}}, "morovayayazva": {"id": "morovayayazva", "name": "Моровая язва", "cost": 6, "kind": "spell", "rarity": "legend", "text": "Болезнь: нанесите 3 урона всем вражеским слугам.", "target": "none", "spell": {"type": "damageAllEnemyMinions", "amount": 3}}, "kikimorinshepot": {"id": "kikimorinshepot", "name": "Кикиморин шёпот", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Добавьте случайное заклинание в руку.", "target": "none", "spell": {"type": "randomSpell"}}, "ochishchenie": {"id": "ochishchenie", "name": "Очищение", "cost": 4, "kind": "spell", "rarity": "rare", "text": "Восстановите 4 здоровья всем своим слугам.", "target": "none", "spell": {"type": "healAllFriendlyMinions", "amount": 4}}, "znakperuna": {"id": "znakperuna", "name": "Знак Перуна", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Дайте дружескому слуге +2/+1.", "target": "friendlyMinion", "spell": {"type": "buff", "attack": 2, "health": 1}}, "zhivoyotvar": {"id": "zhivoyotvar", "name": "Живой отвар", "cost": 2, "kind": "spell", "rarity": "common", "text": "Восстановите 6 здоровья слуге.", "target": "friendlyMinion", "spell": {"type": "heal", "amount": 6}}, "kostyak": {"id": "kostyak", "name": "Костяк", "cost": 1, "kind": "minion", "attack": 1, "health": 1, "rarity": "common", "text": "Прах и кость.", "target": "none"}, "slovoootvod": {"id": "slovoootvod", "name": "Словоотвод", "cost": 2, "kind": "spell", "rarity": "common", "text": "Немота: слуга теряет все свойства.", "target": "anyMinion", "spell": {"type": "silence"}}, "zmeinyklyk": {"id": "zmeinyklyk", "name": "Змеиный клык", "cost": 3, "kind": "minion", "attack": 2, "health": 2, "keywords": ["venom"], "rarity": "rare", "text": "Яд.", "target": "none"}, "vetroduy": {"id": "vetroduy", "name": "Ветродуй", "cost": 4, "kind": "minion", "attack": 3, "health": 3, "keywords": ["windfury"], "rarity": "rare", "text": "Ветер: атакует дважды за ход.", "target": "none"}, "kalinovogon": {"id": "kalinovogon", "name": "Калинов огонь", "cost": 5, "kind": "spell", "rarity": "epic", "text": "Нанесите 2 урона всем слугам.", "target": "none", "spell": {"type": "damageAllMinions", "amount": 2}}, "bezmolvie": {"id": "bezmolvie", "name": "Безмолвие", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Немота: вражеский слуга теряет все свойства.", "target": "enemyMinion", "spell": {"type": "silence"}}, "kostyanayarat": {"id": "kostyanayarat", "name": "Костяная рать", "cost": 4, "kind": "spell", "rarity": "rare", "text": "Призовите двух Костяков 1/1.", "target": "none", "spell": {"type": "summon", "cardId": "kostyak", "amount": 2}}, "gnilayalikhoradka": {"id": "gnilayalikhoradka", "name": "Гнилая лихорадка", "cost": 4, "kind": "spell", "rarity": "epic", "text": "Болезнь: герой врага получает 2 урона в начале своего хода. Длится 3 хода.", "target": "none", "spell": {"type": "curse", "amount": 2, "turns": 3}}, "prakh": {"id": "prakh", "name": "Прах", "cost": 5, "kind": "spell", "rarity": "epic", "text": "Уничтожьте слугу.", "target": "anyMinion", "spell": {"type": "destroy"}}, "firebird": {"id": "firebird", "name": "Жар-птица", "cost": 5, "kind": "minion", "attack": 4, "health": 4, "keywords": ["charge"], "rarity": "epic", "text": "Наскок.", "target": "none"}, "livingwater": {"id": "livingwater", "name": "Живая вода", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Восстановите 6 здоровья герою.", "target": "none", "spell": {"type": "healHero", "amount": 6}}, "candle": {"id": "candle", "name": "Свеча-двойник", "cost": 4, "kind": "minion", "attack": 3, "health": 3, "keywords": ["divine"], "rarity": "epic", "text": "Оберег.", "target": "none"}, "mirror": {"id": "mirror", "name": "Зеркало судеб", "cost": 3, "kind": "spell", "rarity": "rare", "text": "Возьмите 2 карты.", "target": "none", "spell": {"type": "draw", "amount": 2}}, "swamphost": {"id": "swamphost", "name": "Хозяин трясины", "cost": 6, "kind": "minion", "attack": 5, "health": 6, "keywords": ["taunt"], "rarity": "epic", "text": "Оборона.", "target": "none"}, "zarnitsa": {"id": "zarnitsa", "name": "Зарница", "cost": 2, "kind": "minion", "attack": 2, "health": 2, "rarity": "common", "text": "Наскок.", "target": "none", "keywords": ["charge"]}, "lesnoydozorny": {"id": "lesnoydozorny", "name": "Лесной дозорный", "cost": 2, "kind": "minion", "attack": 1, "health": 4, "rarity": "common", "text": "Провокация.", "target": "none", "keywords": ["taunt"]}, "rybakperekat": {"id": "rybakperekat", "name": "Рыбак на перекате", "cost": 3, "kind": "minion", "attack": 2, "health": 3, "rarity": "common", "text": "Заклятье: возьмите карту.", "target": "none", "keywords": [], "battlecry": {"type": "draw", "amount": 1}}, "lunapryakha": {"id": "lunapryakha", "name": "Лунная пряха", "cost": 3, "kind": "minion", "attack": 2, "health": 4, "rarity": "rare", "text": "Заклятье: заморозьте вражеского слугу.", "target": "enemyMinion", "keywords": [], "battlecry": {"type": "freeze"}}, "zmeyosemen": {"id": "zmeyosemen", "name": "Змеиное семя", "cost": 1, "kind": "spell", "attack": 0, "health": 0, "rarity": "common", "text": "Нанесите 2 урона слуге.", "target": "enemyMinion", "keywords": [], "spell": {"type": "damage", "amount": 2}}, "toplyak": {"id": "toplyak", "name": "Топляк", "cost": 4, "kind": "minion", "attack": 3, "health": 5, "rarity": "common", "text": "Провокация.", "target": "none", "keywords": ["taunt"]}, "chugunnyvedun": {"id": "chugunnyvedun", "name": "Чугунный ведун", "cost": 4, "kind": "minion", "attack": 4, "health": 4, "rarity": "rare", "text": "Заклятье: дайте своему слуге +0/+2 и Оборону.", "target": "friendlyMinion", "keywords": [], "battlecry": {"type": "buffTaunt", "attack": 0, "health": 2}}, "rusalkakolokol": {"id": "rusalkakolokol", "name": "Русалка-колокольчик", "cost": 3, "kind": "minion", "attack": 2, "health": 3, "rarity": "rare", "text": "Заклятье: восстановите герою 2 здоровья.", "target": "none", "keywords": [], "battlecry": {"type": "healHero", "amount": 2}}, "morokobor": {"id": "morokobor", "name": "Морокобор", "cost": 4, "kind": "minion", "attack": 3, "health": 4, "rarity": "rare", "text": "Божественный щит.", "target": "none", "keywords": ["divine"]}, "bereginya": {"id": "bereginya", "name": "Берегиня", "cost": 5, "kind": "minion", "attack": 3, "health": 6, "rarity": "epic", "text": "Заклятье: восстановите 1 здоровье всем своим слугам.", "target": "none", "keywords": [], "battlecry": {"type": "healAllFriendlyMinions", "amount": 1}}, "volkdruzhinnik": {"id": "volkdruzhinnik", "name": "Волк-дружинник", "cost": 3, "kind": "minion", "attack": 3, "health": 2, "rarity": "common", "text": "Рывок.", "target": "none", "keywords": ["charge"]}, "vetrogon": {"id": "vetrogon", "name": "Ветрогон", "cost": 2, "kind": "minion", "attack": 2, "health": 1, "rarity": "common", "text": "Заклятье: возьмите карту.", "target": "none", "keywords": [], "battlecry": {"type": "draw", "amount": 1}}, "kolodeznik": {"id": "kolodeznik", "name": "Колодезник", "cost": 4, "kind": "minion", "attack": 2, "health": 5, "rarity": "rare", "text": "Заклятье: нанесите 1 урон вражескому слуге и восстановите герою 1 здоровье.", "target": "enemyMinion", "keywords": [], "battlecry": {"type": "drain", "amount": 1}}, "klenovik": {"id": "klenovik", "name": "Кленовик", "cost": 3, "kind": "minion", "attack": 2, "health": 4, "rarity": "common", "text": "Заклятье: дайте своему слуге +1/+1 и Оборону.", "target": "friendlyMinion", "keywords": [], "battlecry": {"type": "buffTaunt", "attack": 1, "health": 1}}, "sokolperuna": {"id": "sokolperuna", "name": "Сокол Перуна", "cost": 5, "kind": "minion", "attack": 4, "health": 4, "rarity": "rare", "text": "Рывок.", "target": "none", "keywords": ["charge"]}, "krovyanyzmey": {"id": "krovyanyzmey", "name": "Кровяной змей", "cost": 5, "kind": "spell", "attack": 0, "health": 0, "rarity": "epic", "text": "Заклятье: нанесите 2 урона слуге и восстановите герою 2 здоровья.", "target": "anyMinion", "keywords": [], "spell": {"type": "drain", "amount": 2}}, "smorodinka": {"id": "smorodinka", "name": "Смородинка", "cost": 1, "kind": "minion", "attack": 1, "health": 2, "rarity": "common", "text": "Заклятье: восстановите герою 1 здоровье.", "target": "none", "keywords": [], "battlecry": {"type": "healHero", "amount": 1}}, "letnica": {"id": "letnica", "name": "Летница", "cost": 4, "kind": "minion", "attack": 3, "health": 3, "rarity": "rare", "text": "Заклятье: примените случайное заклинание.", "target": "none", "keywords": [], "battlecry": {"type": "randomSpell"}}, "chernayamater": {"id": "chernayamater", "name": "Чёрная мать", "cost": 6, "kind": "minion", "attack": 4, "health": 7, "rarity": "epic", "text": "Заклятье: нанесите 1 урон всем вражеским слугам.", "target": "none", "keywords": [], "battlecry": {"type": "damageAllEnemyMinions", "amount": 1}}, "perepoloh": {"id": "perepoloh", "name": "Переполох", "cost": 2, "kind": "spell", "attack": 0, "health": 0, "rarity": "common", "text": "Верните выбранного вражеского слугу в руку владельца.", "target": "enemyMinion", "keywords": [], "spell": {"type": "returnToHand"}}, "raskatperuna": {"id": "raskatperuna", "name": "Раскат Перуна", "cost": 6, "kind": "spell", "attack": 0, "health": 0, "rarity": "epic", "text": "Нанесите 2 урона всем вражеским слугам.", "target": "none", "keywords": [], "spell": {"type": "damageAllEnemyMinions", "amount": 2}}, "zovkolodtsa": {"id": "zovkolodtsa", "name": "Зов колодца", "cost": 3, "kind": "spell", "attack": 0, "health": 0, "rarity": "rare", "text": "Возьмите 2 карты.", "target": "none", "keywords": [], "spell": {"type": "draw", "amount": 2}}, "pelenadomovogo": {"id": "pelenadomovogo", "name": "Пелена домового", "cost": 2, "kind": "spell", "attack": 0, "health": 0, "rarity": "rare", "text": "Заморозьте выбранного вражеского слугу.", "target": "enemyMinion", "keywords": [], "spell": {"type": "freeze"}}, "solnechnydvor": {"id": "solnechnydvor", "name": "Солнечный двор", "cost": 5, "kind": "minion", "attack": 3, "health": 6, "rarity": "epic", "text": "Заклятье: восстановите 2 здоровья всем своим слугам.", "target": "none", "keywords": [], "battlecry": {"type": "healAllFriendlyMinions", "amount": 2}}, "ognennyobrok": {"id": "ognennyobrok", "name": "Огненный оброк", "cost": 4, "kind": "spell", "attack": 0, "health": 0, "rarity": "rare", "text": "Нанесите вражескому герою 4 урона.", "target": "none", "keywords": [], "spell": {"type": "damageEnemyHero", "amount": 4}}};
+const BOSSES = [{"level": 1, "key": "kikimora", "rule": "Топь: в начале вашего хода один ваш слуга теряет 1 атаку.", "deckName": "Топь и смерть", "signature": [{"id": "tina", "name": "Тина"}, {"id": "drowned", "name": "Утопленник"}], "name": "Кикимора", "title": "Тина у порога", "portrait": true, "avatar": "./art/avatars/boss-kikimora-avatar.webp", "scene": "./art/dialogue/boss-kikimora-dialogue.webp", "desc": "В Вязовке её не зовут по имени: назовёшь — услышит. Кикимора живёт под мостками, где вода не держит ни лодку, ни тело, и вяжет в узел вещи тех, кто уже перестал искать берег.", "quote": "Не зови огонь. В топи он тонет."}, {"level": 2, "key": "bolotnik", "rule": "Плата за брод: каждое ваше заклинание стоит 1 здоровья героя.", "deckName": "Память и лёд", "signature": [{"id": "brod", "name": "Плата за брод"}, {"id": "pamyat", "name": "Память в корнях"}], "name": "Болотник", "title": "Чёрная речка", "avatar": "./art/avatars/boss-bolotnik-avatar.webp", "scene": "./art/dialogue/boss-bolotnik-dialogue-wide.webp", "desc": "Чёрная речка течёт без берегов, и хозяин у брода один. За переправу Болотник берёт не монету, а воспоминание: что поярче — оставляет себе, что побледнее — отдаёт корням.", "quote": "Плата за брод — память."}, {"level": 3, "key": "baba-yaga", "rule": "Три карты: Баба-Яга начинает бой с двумя лишними картами.", "deckName": "Карты и кости", "signature": [{"id": "kostigla", "name": "Костяная игла"}, {"id": "trikarty", "name": "Три карты"}], "name": "Баба-Яга", "title": "Избушка на костях", "portrait": true, "avatar": "./art/avatars/boss-baba-yaga-avatar.webp", "scene": "./art/dialogue/boss-baba-yaga-dialogue.webp", "desc": "Избушка стоит на курьих ногах там, где лес перестаёт быть лесом. Баба-Яга не гадает и не торопит: она раскладывает три карты и ждёт, пока гость сам назовёт цену ответа.", "quote": "Три карты за один ответ, охотник."}, {"level": 4, "key": "koschei", "rule": "Игла в яйце: Кощей переживает первую смертельную атаку и призывает Иглу 0/8.", "deckName": "Камень и оберег", "signature": [{"id": "igla", "name": "Игла в яйце"}, {"id": "krug", "name": "Каменный круг"}], "name": "Кощей Бессмертный", "shortName": "Кощей", "title": "Каменный круг", "avatar": "./art/avatars/boss-koschei-avatar.webp", "scene": "./art/dialogue/boss-koschei-dialogue-wide.webp", "desc": "В каменном круге нет эха — только дыхание Кощея. Смерть его упрятана в игле, игла — в яйце, яйцо — в утке; он давно привык, что до неё никто не доходит.", "quote": "Сломай тело — сердце спрятано глубже."}, {"level": 5, "key": "ur", "rule": "Змеиный яд: в начале вашего хода герой получает 1 урона.", "deckName": "Яд и чешуя", "signature": [{"id": "cheshuya", "name": "Чешуя Ура"}, {"id": "ukus", "name": "Укус Ура"}], "name": "УР!", "title": "Змеиное сердце", "portrait": true, "avatar": "./art/avatars/boss-ur-avatar.webp", "scene": "./art/dialogue/boss-ur-dialogue.webp", "desc": "УР не спит под камнем. Он ждёт, когда вода станет тёплой от крови, и поднимает голову. В чешуе — имена тех, кто шёл за рассветом. Своё имя он оставил себе.", "quote": "Ты пришёл за рассветом. Рассвет — моя чешуя."}];
+
+function rarityColor(r){ return {common:'#9a9a9a',rare:'#4a90d9',epic:'#a335ee',legend:'#ff8000'}[r]||'#efe6cf'; }
+
+const cardsEl = document.getElementById('cards');
+const filtersEl = document.getElementById('filters');
+const kinds = ['all','minion','spell'];
+const kindLabel = {all:'Все',minion:'Слуги',spell:'Заклинания'};
+let activeKind = 'all';
+function renderCards(){
+  cardsEl.innerHTML = '';
+  const list = Object.values(CARDS).filter(c => activeKind==='all' || c.kind===activeKind)
+    .sort((a,b)=> (a.cost-b.cost) || a.name.localeCompare(b.name,'ru'));
+  for(const c of list){
+    const tile = document.createElement('div');
+    tile.className = 'card-tile';
+    const img = document.createElement('img');
+    img.loading = 'lazy';
+    img.src = './art/cards/' + c.id + '.webp' + (c.id === 'kostyanayarat' || c.id === 'kalinovogon' ? '?v=20261211r' : '');
+    img.alt = c.name;
+    tile.appendChild(img);
+    const name = document.createElement('div');
+    name.className = 'name';
+    name.textContent = c.name;
+    name.style.color = rarityColor(c.rarity);
+    tile.appendChild(name);
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = 'Мана: ' + c.cost + (c.kind==='minion' ? ' · ' + c.attack + '/' + c.health : '');
+    tile.appendChild(meta);
+    if(c.keywords && c.keywords.length){
+      const kw = document.createElement('div');
+      kw.className = 'meta';
+      kw.textContent = c.keywords.join(', ');
+      tile.appendChild(kw);
+    }
+    const text = document.createElement('div');
+    text.className = 'text';
+    text.textContent = c.text || '';
+    tile.appendChild(text);
+    cardsEl.appendChild(tile);
+  }
+}
+for(const k of kinds){
+  const b = document.createElement('button');
+  b.textContent = kindLabel[k];
+  if(k===activeKind) b.classList.add('active');
+  b.onclick = ()=>{ activeKind=k; document.querySelectorAll('#filters button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderCards(); };
+  filtersEl.appendChild(b);
+}
+renderCards();
+
+const bossesEl = document.getElementById('bosses');
+for(const b of BOSSES){
+  const tile = document.createElement('div');
+  tile.className = 'boss-tile';
+  const img = document.createElement('img');
+  img.src = b.avatar;
+  img.alt = b.name;
+  tile.appendChild(img);
+  const info = document.createElement('div');
+  info.className = 'info';
+  const h = document.createElement('h3');
+  h.textContent = b.name + ' — ' + b.title;
+  info.appendChild(h);
+  const rule = document.createElement('div');
+  rule.className = 'rule';
+  rule.textContent = 'Правило: ' + b.rule;
+  info.appendChild(rule);
+  const desc = document.createElement('div');
+  desc.className = 'desc';
+  desc.textContent = b.desc;
+  info.appendChild(desc);
+  if(b.quote){
+    const q = document.createElement('div');
+    q.className = 'desc';
+    q.style.fontStyle = 'italic';
+    q.textContent = '«' + b.quote + '»';
+    info.appendChild(q);
+  }
+  tile.appendChild(info);
+  bossesEl.appendChild(tile);
+}
+</script>
+</body>
+</html>

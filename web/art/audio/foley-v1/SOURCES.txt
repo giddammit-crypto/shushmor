@@ -1,0 +1,11 @@
+Shushmor combat sound effects (foley-v1)
+
+Combat effects contain edited, mixed, level-limited selections from the following CC0 packs:
+- Fantasy Sound Effects (Tinysized SFX), Vehicle / Jan Schupke: https://opengameart.org/content/fantasy-sound-effects-tinysized-sfx
+- 80 CC0 RPG SFX, rubberduck: https://opengameart.org/content/80-cc0-rpg-sfx
+- Card Game sounds, HaelDB: https://opengameart.org/content/card-game-sounds
+License: https://creativecommons.org/publicdomain/zero/1.0/
+
+Menu music: Night of Chaos by Kevin MacLeod (incompetech.com), normalized and faded.
+License: https://creativecommons.org/licenses/by/4.0/
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300042

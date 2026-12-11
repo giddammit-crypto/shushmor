@@ -1,0 +1,196 @@
+/* Raster window frame: bronze knots at the corners, rune-studded edges. */
+
+:root {
+  --window-frame: url("./art/ui/window-frame-swamp.webp");
+}
+
+.menu__frame,
+.sheet,
+.result__panel,
+.bt-panel,
+.lb-panel,
+#shushmor-dialogue .sd-panel,
+#shushmor-rewards .sr-panel {
+  border-color: transparent !important;
+  border-image-source: var(--window-frame) !important;
+  border-image-slice: 180 !important;
+  border-image-width: 16px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: round !important;
+}
+
+.menu__frame {
+  border-image-width: 22px !important;
+}
+
+.bt-panel {
+  border-image-width: 20px !important;
+}
+
+/* The frame sits inside the panel; keep its old edge shadows soft. */
+.sheet,
+.result__panel,
+.bt-panel,
+.lb-panel,
+#shushmor-dialogue .sd-panel,
+#shushmor-rewards .sr-panel {
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, .76),
+    0 0 0 1px rgba(0, 0, 0, .55) inset,
+    0 0 34px rgba(217, 187, 125, .06);
+}
+
+/* Boss tree's own inner line would double the frame edge. */
+.bt-panel::before {
+  display: none !important;
+}
+
+@media (max-width: 600px) {
+  .menu__frame { border-image-width: 16px !important; }
+  .bt-panel,
+  .sheet,
+  .result__panel,
+  .lb-panel,
+  #shushmor-dialogue .sd-panel,
+  #shushmor-rewards .sr-panel {
+    border-image-width: 13px !important;
+  }
+}
+
+/* The right-side boss card is a window on its own, and a bottom sheet on mobile. */
+.bt-detail {
+  border-color: transparent !important;
+  border-image-source: var(--window-frame) !important;
+  border-image-slice: 180 !important;
+  border-image-width: 12px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: round !important;
+}
+
+/* Remove the old thick gold left rail from every window and banner. */
+.menu__frame::before,
+.book-banner::before,
+.lb-panel::before {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/* Boss tree: transparent title band and a frame above the clipped tree art. */
+.bt-head {
+  background: transparent !important;
+}
+.bt-panel::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  border: 20px solid transparent !important;
+  border-image-source: var(--window-frame) !important;
+  border-image-slice: 180 !important;
+  border-image-width: 20px !important;
+  border-image-outset: 0 !important;
+  border-image-repeat: round !important;
+  pointer-events: none;
+}
+@media (max-width: 820px) {
+  .bt-panel::before {
+    border-width: 14px !important;
+    border-image-width: 14px !important;
+  }
+}
+
+/* Close buttons: draw the cross geometrically so it is always centered. */
+.bt-close,
+.bt-detail-close {
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.lb-close,
+.book-banner__close,
+.sheet__close {
+  position: relative;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.bt-close::before,
+.bt-close::after,
+.bt-detail-close::before,
+.bt-detail-close::after,
+.lb-close::before,
+.lb-close::after,
+.book-banner__close::before,
+.book-banner__close::after,
+.sheet__close::before,
+.sheet__close::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--close-cross, 12px);
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+  pointer-events: none;
+}
+.bt-close::after,
+.bt-detail-close::after,
+.lb-close::after,
+.book-banner__close::after,
+.sheet__close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.bt-detail-close,
+.sheet__close {
+  --close-cross: 10px;
+}
+.lb-close {
+  --close-cross: 11px;
+}
+.book-banner__close {
+  --close-cross: 9px;
+}
+
+/* Boss tree scroll areas: no white native scrollbar against the dark frame. */
+.bt-detail-body,
+.bt-content,
+.bt-tree-wrap {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 187, 125, .52) rgba(5, 9, 6, .88);
+}
+.bt-detail-body::-webkit-scrollbar,
+.bt-content::-webkit-scrollbar,
+.bt-tree-wrap::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.bt-detail-body::-webkit-scrollbar-track,
+.bt-content::-webkit-scrollbar-track,
+.bt-tree-wrap::-webkit-scrollbar-track {
+  background: rgba(5, 9, 6, .9);
+}
+.bt-detail-body::-webkit-scrollbar-thumb,
+.bt-content::-webkit-scrollbar-thumb,
+.bt-tree-wrap::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(5, 9, 6, .9);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #b39a66, #5e4825);
+}
+.bt-detail-body::-webkit-scrollbar-corner,
+.bt-content::-webkit-scrollbar-corner,
+.bt-tree-wrap::-webkit-scrollbar-corner {
+  background: #070c08;
+}
+
+/* Boss description closes by choosing another boss or leaving the tree. */
+.bt-detail-close {
+  display: none !important;
+}

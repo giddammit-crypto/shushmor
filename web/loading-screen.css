@@ -1,0 +1,190 @@
+/* Loading screen: swamp darkness, carved gold, serpent emblem. */
+#shushmor-load {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(120% 80% at 50% 18%, rgba(24, 44, 30, .55), transparent 62%),
+    radial-gradient(90% 70% at 50% 100%, rgba(6, 10, 7, .9), transparent 70%),
+    #070b08;
+  color: #e7dcc2;
+  font-family: Georgia, "Times New Roman", serif;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+#shushmor-load::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(rgba(217, 187, 125, .05) 1px, transparent 1px);
+  background-size: 3px 3px;
+  opacity: .5;
+  pointer-events: none;
+}
+#shushmor-load.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sl-inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(100%, 460px);
+  text-align: center;
+}
+.sl-emblem-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(150px, 34vw, 230px);
+  aspect-ratio: 1;
+  margin-bottom: 2px;
+}
+.sl-emblem-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(63, 150, 96, .34), transparent 68%);
+  filter: blur(6px);
+}
+.sl-emblem {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, .8));
+  animation: sl-breathe 6s ease-in-out infinite;
+}
+.sl-kicker {
+  margin: 4px 0 0;
+  color: #d9bb7d;
+  font-size: clamp(20px, 4.6vw, 26px);
+  letter-spacing: .42em;
+  text-indent: .42em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 10px #000;
+}
+.sl-sub {
+  margin: 0 0 12px;
+  color: #a9bdab;
+  font-size: clamp(11px, 2.6vw, 13px);
+  letter-spacing: .28em;
+  text-indent: .28em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+.sl-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border: 1px solid rgba(217, 187, 125, .42);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .55), rgba(255, 255, 255, .04));
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .85), 0 0 0 1px rgba(0, 0, 0, .4);
+  overflow: hidden;
+}
+.sl-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 6px;
+  background:
+    linear-gradient(90deg, #6c5428, #b6975a 48%, #ead7a4 78%, #d9bb7d);
+  box-shadow: 0 0 12px rgba(234, 215, 164, .5);
+  transition: width .28s ease;
+}
+.sl-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .18), transparent 55%);
+  pointer-events: none;
+}
+.sl-status {
+  margin: 6px 0 0;
+  min-height: 1.2em;
+  color: #c2b697;
+  font-size: clamp(11px, 2.7vw, 13px);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.sl-status b {
+  color: #ead7a4;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.sl-skip {
+  margin-top: 10px;
+  padding: 7px 16px;
+  border: 1px solid rgba(217, 187, 125, .34);
+  border-radius: 999px;
+  background: transparent;
+  color: #c2b697;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s ease, border-color .2s ease, color .2s ease;
+}
+#shushmor-load.is-slow .sl-skip {
+  opacity: .85;
+  visibility: visible;
+}
+.sl-skip:hover,
+.sl-skip:focus-visible {
+  color: #f0dfae;
+  border-color: rgba(234, 215, 164, .7);
+  outline: none;
+}
+@keyframes sl-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-6px) scale(1.015); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-emblem { animation: none; }
+  .sl-bar i { transition: none; }
+  #shushmor-load { transition: none; }
+}
+
+/* Boss splash art behind the loader. */
+.sl-art {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.03);
+  filter: saturate(.92) contrast(.98);
+}
+
+.sl-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 58% at 50% 54%, rgba(4, 8, 7, .84), rgba(4, 8, 7, .6) 62%, rgba(4, 8, 7, .92)),
+    linear-gradient(180deg, rgba(4, 8, 7, .58), rgba(4, 8, 7, .3) 42%, rgba(4, 8, 7, .92));
+}
+
+.sl-inner { z-index: 2; }
+
+@media (max-width: 720px), (orientation: portrait) {
+  .sl-art { background-position: 72% center; }
+  .sl-veil {
+    background:
+      radial-gradient(80% 56% at 50% 62%, rgba(4, 8, 7, .82), rgba(4, 8, 7, .66) 64%, rgba(4, 8, 7, .94)),
+      linear-gradient(180deg, rgba(4, 8, 7, .5), rgba(4, 8, 7, .72) 55%, rgba(4, 8, 7, .95));
+  }
+}

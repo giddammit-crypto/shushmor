@@ -1,0 +1,314 @@
+/* Meta layer: quest icons, weekly oath, achievements, relics, boss rule. */
+
+.camp-section-title {
+  margin: 18px 2px 8px;
+  color: #d9c28d;
+  font: 700 10px/1 "PT Sans", system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.camp-quest__top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.camp-quest__top > div {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.camp-quest__icon {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .55));
+}
+
+.camp-quest--weekly {
+  border-color: rgba(217, 187, 125, .5);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(217, 187, 125, .14), transparent 62%),
+    rgba(28, 24, 15, .9);
+  box-shadow: 0 0 22px rgba(217, 187, 125, .09) inset;
+}
+
+.camp-quest--weekly .camp-quest__icon {
+  width: 58px;
+  height: 58px;
+}
+
+.camp-achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  padding: 4px 2px 8px;
+}
+
+.camp-ach {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(217, 187, 125, .18);
+  background: linear-gradient(150deg, rgba(30, 34, 25, .72), rgba(12, 16, 12, .82));
+  border-radius: 4px;
+}
+
+.camp-ach__icon {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, .6));
+}
+
+.camp-ach__body {
+  min-width: 0;
+}
+
+.camp-ach h3 {
+  margin: 0 0 4px;
+  color: #ecd9a9;
+  font: 700 15px/1.15 "Cormorant Garamond", Georgia, serif;
+  letter-spacing: .02em;
+}
+
+.camp-ach p {
+  margin: 0 0 6px;
+  color: #a9a08a;
+  font: 12px/1.4 "PT Sans", system-ui, sans-serif;
+}
+
+.camp-ach__points {
+  color: #bfa872;
+  font: 700 10px/1 "PT Sans", system-ui, sans-serif;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+
+.camp-ach.is-unlocked {
+  border-color: rgba(217, 187, 125, .5);
+  background: linear-gradient(150deg, rgba(46, 40, 24, .8), rgba(16, 18, 12, .85));
+}
+
+.camp-ach.is-unlocked .camp-ach__points {
+  color: #86c08b;
+}
+
+.camp-ach.is-locked .camp-ach__icon {
+  filter: grayscale(1) brightness(.55) drop-shadow(0 4px 8px rgba(0, 0, 0, .5));
+  opacity: .72;
+}
+
+.camp-ach.is-locked h3 {
+  color: #9a9078;
+}
+
+/* ---------- reward relics ---------- */
+
+#shushmor-rewards .sr-lead {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+#shushmor-rewards .sr-block {
+  margin-top: 6px;
+}
+
+#shushmor-rewards .sr-block__title {
+  margin: 10px 0 4px;
+  color: #d9bb7d;
+  font: 700 11px/1 "PT Sans", system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+#shushmor-rewards .sr-block__hint {
+  margin: 0;
+  color: #9d947f;
+  font-size: 12px;
+}
+
+#shushmor-rewards .sr-option{position:relative}
+#shushmor-rewards .sr-option.is-chosen::after{content:"✓";position:absolute;top:5px;right:8px;z-index:2;color:#f6dfa3;font:700 15px/1 "PT Sans",system-ui,sans-serif;text-shadow:0 1px 4px #000}
+
+#shushmor-rewards .sr-option--relic {
+  padding: 10px 8px;
+}
+
+#shushmor-rewards .sr-relic-art {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .65));
+  pointer-events: none;
+}
+
+#shushmor-rewards .sr-option--relic strong {
+  font-size: 17px;
+  line-height: 1.1;
+}
+
+#shushmor-rewards .sr-block--relics .sr-options {
+  margin-bottom: 4px;
+}
+
+/* ---------- boss rule toast ---------- */
+
+#boss-rule-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: min(92vw, 460px);
+  padding: 11px 18px;
+  transform: translate(-50%, 18px);
+  border: 1px solid rgba(217, 187, 125, .45);
+  border-radius: 6px;
+  background: linear-gradient(150deg, rgba(29, 25, 16, .96), rgba(9, 12, 9, .97));
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .7);
+  color: #e8ddc2;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease;
+}
+
+#boss-rule-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#boss-rule-toast b {
+  color: #e9cd92;
+  font: 700 13px/1.1 "PT Sans", system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+#boss-rule-toast span {
+  font: 12px/1.4 "PT Sans", system-ui, sans-serif;
+  color: #c3b89d;
+}
+
+.bt-detail-rule {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  border-left: 2px solid rgba(196, 143, 74, .55);
+  background: rgba(196, 143, 74, .08);
+  color: #d7c39a;
+  font: 12px/1.45 "PT Sans", system-ui, sans-serif;
+}
+
+@media (max-width: 640px) {
+  .camp-achievements {
+    grid-template-columns: 1fr;
+  }
+
+  .camp-ach__icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  #shushmor-rewards .sr-options--relics {
+    grid-template-columns: repeat(3, minmax(100px, 1fr));
+  }
+
+  #shushmor-rewards .sr-options--cards {
+    grid-template-columns: repeat(3, minmax(92px, 1fr));
+  }
+
+  #shushmor-rewards .sr-card {
+    --cw: 92px;
+  }
+
+  #shushmor-rewards .sr-relic-art {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+
+/* ---------- achievement unlock toast ---------- */
+
+#ach-toast {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: 16px;
+  z-index: 1900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(88vw, 330px);
+  pointer-events: none;
+}
+
+.ach-toast__item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 13px;
+  border: 1px solid rgba(217, 187, 125, .5);
+  border-radius: 5px;
+  background: linear-gradient(150deg, rgba(40, 34, 20, .97), rgba(11, 14, 10, .98));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .7), 0 0 22px rgba(217, 187, 125, .1) inset;
+  animation: ach-toast-in .28s ease-out both;
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.ach-toast__item.is-out {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.ach-toast__item img {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .6));
+}
+
+.ach-toast__item div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ach-toast__item span {
+  color: #b09a6c;
+  font: 700 9px/1 "PT Sans", system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.ach-toast__item strong {
+  color: #f0dfb4;
+  font: 700 16px/1.15 "Cormorant Garamond", Georgia, serif;
+}
+
+.ach-toast__item em {
+  color: #86c08b;
+  font: 700 10px/1 "PT Sans", system-ui, sans-serif;
+  font-style: normal;
+}
+
+@keyframes ach-toast-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 640px) {
+  #ach-toast {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
